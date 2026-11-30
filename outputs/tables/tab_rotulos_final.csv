@@ -1,0 +1,574 @@
+ID,Alimento,Grupo,cluster,nome_cluster,silhueta,dist_centroide
+1,"Arroz, integral, cozido",Cereais e derivados,1,Vegetais e amiláceos,0.27426041587148214,2.225669664417076
+2,"Arroz, integral, cru",Cereais e derivados,4,Grãos secos e sementes,-0.04501797213425111,2.9155884948805566
+3,"Arroz, tipo 1, cozido",Cereais e derivados,1,Vegetais e amiláceos,0.19462751073993823,2.811109656026208
+4,"Arroz, tipo 1, cru",Cereais e derivados,1,Vegetais e amiláceos,0.19728475271777288,2.5996830385532474
+5,"Arroz, tipo 2, cozido",Cereais e derivados,1,Vegetais e amiláceos,0.31758322065760014,2.34780530115648
+6,"Arroz, tipo 2, cru",Cereais e derivados,1,Vegetais e amiláceos,0.207207077192974,2.532507520196007
+7,"Aveia, flocos, crua",Cereais e derivados,4,Grãos secos e sementes,0.33827017803669895,0.977249617695221
+8,"Biscoito, doce, maisena",Cereais e derivados,3,Preparações e panificados,0.27264307257649334,1.690936564788069
+9,"Biscoito, doce, recheado com chocolate",Cereais e derivados,3,Preparações e panificados,0.17925344659377868,2.030359373651106
+10,"Biscoito, doce, recheado com morango",Cereais e derivados,3,Preparações e panificados,0.33559603959283535,1.5311144082008177
+11,"Biscoito, doce, wafer, recheado de chocolate",Cereais e derivados,3,Preparações e panificados,0.20648331788728386,2.077176307648412
+12,"Biscoito, doce, wafer, recheado de morango",Cereais e derivados,3,Preparações e panificados,0.2698886842997284,1.6825023908474392
+13,"Biscoito, salgado, cream cracker",Cereais e derivados,3,Preparações e panificados,0.24956185133402697,1.9803068806624111
+14,"Bolo, mistura para",Cereais e derivados,3,Preparações e panificados,0.3235956259560927,1.741096063549064
+15,"Bolo, pronto, aipim",Cereais e derivados,3,Preparações e panificados,0.2516292734992668,1.932264144385488
+16,"Bolo, pronto, chocolate",Cereais e derivados,3,Preparações e panificados,0.20805114766014393,2.076307319790064
+17,"Bolo, pronto, coco",Cereais e derivados,3,Preparações e panificados,0.23020460072617305,1.7600489039437366
+18,"Bolo, pronto, milho",Cereais e derivados,3,Preparações e panificados,0.24503323793571996,1.8963944428295156
+19,"Canjica, branca, crua",Cereais e derivados,1,Vegetais e amiláceos,0.28167630535766036,2.360938537536572
+20,"Canjica, com leite integral",Cereais e derivados,1,Vegetais e amiláceos,0.18944359499693839,1.8915526821412714
+21,"Cereais, milho, flocos, com sal",Cereais e derivados,3,Preparações e panificados,0.09195710469617278,2.5045000054992053
+22,"Cereais, milho, flocos, sem sal",Cereais e derivados,3,Preparações e panificados,-0.034491392876309285,2.766521918529757
+23,"Cereais, mingau, milho, infantil",Cereais e derivados,3,Preparações e panificados,0.23085782377950298,2.4535358538666285
+24,"Cereais, mistura para vitamina, trigo, cevada e aveia",Cereais e derivados,4,Grãos secos e sementes,0.20327014058590093,3.0569995916294954
+25,"Cereal matinal, milho",Cereais e derivados,3,Preparações e panificados,0.08902970460151574,3.6045016211655883
+26,"Cereal matinal, milho, açúcar",Cereais e derivados,3,Preparações e panificados,0.15339662081880062,3.785945235416796
+27,"Creme de arroz, pó",Cereais e derivados,1,Vegetais e amiláceos,0.11328228105597282,2.9634480200936277
+28,"Creme de milho, pó",Cereais e derivados,4,Grãos secos e sementes,-0.06952630977346864,2.8803159938197753
+29,"Curau, milho verde",Cereais e derivados,3,Preparações e panificados,-0.08804303242169133,1.7714203548279555
+30,"Curau, milho verde, mistura para",Cereais e derivados,3,Preparações e panificados,0.19224016942231353,1.83556853115275
+31,"Farinha, de arroz, enriquecida",Cereais e derivados,3,Preparações e panificados,0.030541650807444705,6.702468854859459
+32,"Farinha, de centeio, integral",Cereais e derivados,4,Grãos secos e sementes,0.3341917891475438,1.3683929304629192
+33,"Farinha, de milho, amarela",Cereais e derivados,3,Preparações e panificados,0.031964565299027754,2.947008688292966
+34,"Farinha, de rosca",Cereais e derivados,4,Grãos secos e sementes,0.10087290081856691,2.1435332938049565
+35,"Farinha, de trigo",Cereais e derivados,1,Vegetais e amiláceos,0.13931540575422452,2.4538044329174356
+36,"Farinha, láctea, de cereais",Cereais e derivados,4,Grãos secos e sementes,0.13133565732298516,2.408869643402476
+37,"Lasanha, massa fresca, cozida",Cereais e derivados,3,Preparações e panificados,0.04439337387398916,2.123293481599039
+38,"Lasanha, massa fresca, crua",Cereais e derivados,3,Preparações e panificados,0.24606229342246475,1.539362452734369
+39,"Macarrão, instantâneo",Cereais e derivados,3,Preparações e panificados,0.32621237168466893,1.9762135856976004
+40,"Macarrão, trigo, cru",Cereais e derivados,3,Preparações e panificados,-0.07322713800291132,2.185724574416983
+41,"Macarrão, trigo, cru, com ovos",Cereais e derivados,3,Preparações e panificados,0.032470742397406126,3.3687460749959732
+42,"Milho, amido, cru",Cereais e derivados,5,"Gorduras, açúcares e bebidas",-0.021815635841027674,2.949380036808719
+43,"Milho, fubá, cru",Cereais e derivados,1,Vegetais e amiláceos,0.18173953064734288,2.841157779574317
+44,"Milho, verde, cru",Cereais e derivados,1,Vegetais e amiláceos,0.28187622907334026,2.2779616092332944
+45,"Milho, verde, enlatado, drenado",Cereais e derivados,3,Preparações e panificados,0.01557983653866031,2.219167558828561
+46,"Mingau tradicional, pó",Cereais e derivados,4,Grãos secos e sementes,-0.009691405973412053,8.161520408458141
+47,"Pamonha, barra para cozimento, pré-cozida",Cereais e derivados,3,Preparações e panificados,0.007952609385599033,1.84174164012377
+48,"Pão, aveia, forma",Cereais e derivados,4,Grãos secos e sementes,0.10311734912696605,1.874078930945289
+49,"Pão, de soja",Cereais e derivados,4,Grãos secos e sementes,0.012433920634429503,1.9744199652721444
+50,"Pão, glúten, forma",Cereais e derivados,4,Grãos secos e sementes,-0.07073318528602857,2.7645061008295926
+51,"Pão, milho, forma",Cereais e derivados,3,Preparações e panificados,0.25719305946520876,1.8423123597313156
+52,"Pão, trigo, forma, integral",Cereais e derivados,4,Grãos secos e sementes,0.03801993875406759,1.9466277455967047
+53,"Pão, trigo, francês",Cereais e derivados,3,Preparações e panificados,0.28882902680084743,1.36459098746924
+54,"Pão, trigo, sovado",Cereais e derivados,3,Preparações e panificados,0.25793748716861375,1.9413540511112726
+55,"Pastel, de carne, cru",Cereais e derivados,3,Preparações e panificados,0.1862354613609447,1.75049319460612
+56,"Pastel, de carne, frito",Cereais e derivados,3,Preparações e panificados,0.18040398438510186,1.9873534316582218
+57,"Pastel, de queijo, cru",Cereais e derivados,3,Preparações e panificados,0.27424677521012525,1.7318998043318818
+58,"Pastel, de queijo, frito",Cereais e derivados,3,Preparações e panificados,0.2689776019582168,1.8129125060284572
+59,"Pastel, massa, crua",Cereais e derivados,3,Preparações e panificados,0.30502728636205545,1.4764693758090313
+60,"Pastel, massa, frita",Cereais e derivados,3,Preparações e panificados,0.31861496417877583,2.0729827688817895
+61,"Pipoca, com óleo de soja, sem sal",Cereais e derivados,4,Grãos secos e sementes,0.10909844063609643,2.933719436903326
+62,"Polenta, pré-cozida",Cereais e derivados,1,Vegetais e amiláceos,0.1566464260128618,2.9989399061612176
+63,"Torrada, pão francês",Cereais e derivados,3,Preparações e panificados,0.30255325858273757,1.7007132328677268
+64,"Abóbora, cabotian, cozida","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.5365148807262924,0.6930612169268858
+65,"Abóbora, cabotian, crua","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.5349756685445777,0.8953755708910822
+66,"Abóbora, menina brasileira, crua","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.5262918611457987,1.6261038546689945
+67,"Abóbora, moranga, crua","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.39811403856326893,2.2961138552803373
+68,"Abóbora, moranga, refogada","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.5244316361406511,1.117114267612263
+69,"Abóbora, pescoço, crua","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.5487862650917305,0.951295577314325
+70,"Abobrinha, italiana, cozida","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.5322175426717238,0.9362550527665642
+71,"Abobrinha, italiana, crua","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.5406139368482268,1.012451730716778
+72,"Abobrinha, italiana, refogada","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.5089271947358461,0.7620077672269765
+73,"Abobrinha, paulista, crua","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.5568331953167852,0.7608820405508684
+74,"Acelga, crua","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.4865296216112418,1.1511404726231234
+75,"Agrião, cru","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.1515273233770231,2.7279662407954244
+76,"Aipo, cru","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.3910429372719981,1.5446796376095602
+77,"Alface, americana, crua","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.4687559102161971,1.46226299120031
+78,"Alface, crespa, crua","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.4688853915034747,1.2728749796283687
+79,"Alface, lisa, crua","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.4628019175908074,1.2411767309408421
+80,"Alface, roxa, crua","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.2960963637499828,2.0703038002420526
+81,"Alfavaca, crua","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.1361083543368458,3.0577425527535977
+82,"Alho, cru","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.20454207842553054,2.2724339977147783
+83,"Alho-poró, cru","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.5036001338931834,0.8304051464575959
+84,"Almeirão, cru","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.4618933891276006,1.1943125280901838
+85,"Almeirão, refogado","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.1464585752775656,2.1612898194649106
+86,"Batata, baroa, cozida","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.5290478000137387,0.7009645096843119
+87,"Batata, baroa, crua","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.5010081667964463,1.1991407837783397
+88,"Batata, doce, cozida","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.5513661589190862,0.6994597876576679
+89,"Batata, doce, crua","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.4316614133956961,1.0503792336087228
+90,"Batata, frita, tipo chips, industrializada","Verduras, hortaliças e derivados",3,Preparações e panificados,0.24459694258872572,2.560032505532644
+91,"Batata, inglesa, cozida","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.5163146418725554,1.2717505305040864
+92,"Batata, inglesa, crua","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.5124614845049592,1.204241140802406
+93,"Batata, inglesa, frita","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.14014983272565143,2.813216606701916
+94,"Batata, inglesa, sauté","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.44092549459061564,1.2644344508969223
+95,"Berinjela, cozida","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.5563871923546978,1.0241282748683904
+96,"Berinjela, crua","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.564440883938298,0.9773661838691206
+97,"Beterraba, cozida","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.41605899468466034,1.0921389826266483
+98,"Beterraba, crua","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.4264073684216942,1.207924633693095
+99,"Biscoito, polvilho doce","Verduras, hortaliças e derivados",3,Preparações e panificados,0.1486459193044406,2.2335901176242183
+100,"Brócolis, cozido","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.4337048320416623,1.2384074894147004
+101,"Brócolis, cru","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.28947342786987135,2.000567547660266
+102,"Cará, cozido","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.5353486690091965,0.8490125555231218
+103,"Cará, cru","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.45397485513142494,1.6978823091483761
+104,"Caruru, cru","Verduras, hortaliças e derivados",4,Grãos secos e sementes,0.2129856733486773,2.912103421344155
+105,"Catalonha, crua","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.21548181581375825,2.3354753480026442
+106,"Catalonha, refogada","Verduras, hortaliças e derivados",3,Preparações e panificados,-0.11893727355183874,2.1840713278727497
+107,"Cebola, crua","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.5527775814478307,0.5521641804759911
+108,"Cebolinha, crua","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.39428172104317116,1.610553468333129
+109,"Cenoura, cozida","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.491687946188633,0.8843745333643563
+110,"Cenoura, crua","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.5195611762984618,0.8345752880435436
+111,"Chicória, crua","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.4080123648906443,1.5707615708155946
+112,"Chuchu, cozido","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.48854130957040093,1.6029651902154194
+113,"Chuchu, cru","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.5581211240914755,1.1737213550335575
+114,"Coentro, folhas desidratadas","Verduras, hortaliças e derivados",4,Grãos secos e sementes,0.3046164269056308,5.732638845481993
+115,"Couve, manteiga, crua","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.260345989413458,2.173912820466639
+116,"Couve, manteiga, refogada","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.12169964357273003,2.615900832911862
+117,"Couve-flor, crua","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.47407268264013047,0.945636545335893
+118,"Couve-flor, cozida","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.48561651240449805,1.3261557429622193
+119,"Espinafre, Nova Zelândia, cru","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.22734693863793387,2.5310587439335825
+120,"Espinafre, Nova Zelândia, refogado","Verduras, hortaliças e derivados",3,Preparações e panificados,0.021330812294248044,2.6864426620468196
+121,"Farinha, de mandioca, crua","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.2743214243038281,2.3868941274604465
+122,"Farinha, de mandioca, torrada","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.18820047982478696,2.5413064468055726
+123,"Farinha, de puba","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.2731678948737633,2.0356942437024346
+124,"Fécula, de mandioca","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.33782221658596334,2.360113492864576
+125,"Feijão, broto, cru","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.3739675581683092,1.3932325365338263
+126,"Inhame, cru","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.43213971361509007,1.5745525928129023
+127,"Jiló, cru","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.5132107927160828,1.173399374747994
+128,"Jurubeba, crua","Verduras, hortaliças e derivados",4,Grãos secos e sementes,0.09001415023111879,2.8061299796639334
+129,"Mandioca, cozida","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.48568299910331075,1.1673825001431901
+130,"Mandioca, crua","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.4347474784492663,1.3499526546617575
+131,"Mandioca, farofa, temperada","Verduras, hortaliças e derivados",3,Preparações e panificados,0.2132334746768259,2.2593892942808393
+132,"Mandioca, frita","Verduras, hortaliças e derivados",3,Preparações e panificados,-0.06260803333568639,2.6786633792018955
+133,"Manjericão, cru","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.21806699532194698,2.610213886370941
+134,"Maxixe, cru","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.4538375873960639,1.2004455430406489
+135,"Mostarda, folha, crua","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.35158219125605783,1.7199821455877526
+136,"Nhoque, batata, cozido","Verduras, hortaliças e derivados",3,Preparações e panificados,-0.02967077959607207,1.9147036315637755
+137,"Nabo, cru","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.5078580487529076,1.112867858594196
+138,"Palmito, juçara, em conserva","Verduras, hortaliças e derivados",3,Preparações e panificados,-0.0043532452147901635,2.352959164329514
+139,"Palmito, pupunha, em conserva","Verduras, hortaliças e derivados",3,Preparações e panificados,0.0033949217333576545,2.1108269272044717
+140,"Pão, de queijo, assado","Verduras, hortaliças e derivados",3,Preparações e panificados,0.2095452125305888,2.2970177817970256
+141,"Pão, de queijo, cru","Verduras, hortaliças e derivados",3,Preparações e panificados,0.27616768950975534,2.1339962567223885
+142,"Pepino, cru","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.5410292134200972,1.4202835368733373
+143,"Pimentão, amarelo, cru","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.5700603064220059,0.7405515673224173
+144,"Pimentão, verde, cru","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.5632737521491823,0.995042498711416
+145,"Pimentão, vermelho, cru","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.569210912976736,0.9626359603340978
+146,"Polvilho, doce","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.32707119283217434,2.535127495482159
+147,"Quiabo, cru","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.308464243757306,2.2239407925884938
+148,"Rabanete, cru","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.4538375873960639,1.2004455430406489
+149,"Repolho, branco, cru","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.5079734828133304,1.0888951015461703
+150,"Repolho, roxo, cru","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.4418149381022181,1.2007591065804315
+151,"Repolho, roxo, refogado","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.393792756180959,1.2271091504099396
+152,"Rúcula, crua","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.321681256385842,1.896854051200117
+153,"Salsa, crua","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.13174302817049563,3.1340974671292363
+154,"Seleta de legumes, enlatada","Verduras, hortaliças e derivados",3,Preparações e panificados,0.049321962504603384,1.7162116318128833
+155,"Serralha, crua","Verduras, hortaliças e derivados",3,Preparações e panificados,-0.11361554680171333,2.4409488019877674
+156,"Taioba, crua","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.21371204656422518,2.5862308848482445
+157,"Tomate, com semente, cru","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.5470345886123061,1.0739870873184887
+158,"Tomate, extrato","Verduras, hortaliças e derivados",3,Preparações e panificados,0.04521525147743806,2.4197923672599395
+159,"Tomate, molho industrializado","Verduras, hortaliças e derivados",3,Preparações e panificados,-0.05562668162756206,2.3513690705750077
+160,"Tomate, purê","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.21718737741043323,1.9406472078787305
+161,"Tomate, salada","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.5327342877434861,0.8756475318969176
+162,"Vagem, crua","Verduras, hortaliças e derivados",1,Vegetais e amiláceos,0.5080269268695418,1.0641124658969674
+163,"Abacate, cru",Frutas e derivados,1,Vegetais e amiláceos,0.36239296550112676,2.0312967368925707
+164,"Abacaxi, cru",Frutas e derivados,1,Vegetais e amiláceos,0.5466190386238882,0.9788592609160979
+165,"Abacaxi, polpa, congelada",Frutas e derivados,1,Vegetais e amiláceos,0.5119400869497944,1.42028333559542
+166,"Abiu, cru",Frutas e derivados,1,Vegetais e amiláceos,0.5535125743355981,1.010291071419597
+167,"Açaí, polpa, com xarope de guaraná e glucose",Frutas e derivados,1,Vegetais e amiláceos,0.31418205299625424,1.6019058972716016
+168,"Açaí, polpa, congelada",Frutas e derivados,1,Vegetais e amiláceos,0.36999351230201605,1.387072320180249
+169,"Acerola, crua",Frutas e derivados,1,Vegetais e amiláceos,0.5735208114415049,0.9614851510716201
+170,"Acerola, polpa, congelada",Frutas e derivados,1,Vegetais e amiláceos,0.547015452210479,1.2361036368393163
+171,"Ameixa, calda, enlatada",Frutas e derivados,1,Vegetais e amiláceos,0.3599001955500698,1.9307846118146794
+172,"Ameixa, crua",Frutas e derivados,1,Vegetais e amiláceos,0.5454629010320071,1.359646573094271
+173,"Ameixa, em calda, enlatada, drenada",Frutas e derivados,1,Vegetais e amiláceos,0.28556918247850704,2.1385414276100976
+174,"Atemóia, crua",Frutas e derivados,1,Vegetais e amiláceos,0.5060588871710314,0.9864262541698109
+175,"Banana, da terra, crua",Frutas e derivados,1,Vegetais e amiláceos,0.48980530979267717,1.3970515744360084
+176,"Banana, doce em barra",Frutas e derivados,1,Vegetais e amiláceos,0.276364589505927,2.1370813897088135
+177,"Banana, figo, crua",Frutas e derivados,1,Vegetais e amiláceos,0.49740889494646223,1.4714270048949216
+178,"Banana, maçã, crua",Frutas e derivados,1,Vegetais e amiláceos,0.4956855395902436,1.4125689918510245
+179,"Banana, nanica, crua",Frutas e derivados,1,Vegetais e amiláceos,0.4829685247360138,1.5183712634751936
+180,"Banana, ouro, crua",Frutas e derivados,1,Vegetais e amiláceos,0.47675523305446493,1.5348264589990437
+181,"Banana, pacova, crua",Frutas e derivados,1,Vegetais e amiláceos,0.5034895245146778,1.183423080143916
+182,"Banana, prata, crua",Frutas e derivados,1,Vegetais e amiláceos,0.5134107903253863,1.2004263483154411
+183,"Cacau, cru",Frutas e derivados,1,Vegetais e amiláceos,0.4774866786250136,1.3088811094802821
+184,"Cajá-Manga, cru",Frutas e derivados,1,Vegetais e amiláceos,0.563854453134028,0.6038921779471945
+185,"Cajá, polpa, congelada",Frutas e derivados,1,Vegetais e amiláceos,0.5106187883289147,1.0012895625775733
+186,"Caju, cru",Frutas e derivados,1,Vegetais e amiláceos,0.47694053196380176,1.5931305942182485
+187,"Caju, polpa, congelada",Frutas e derivados,1,Vegetais e amiláceos,0.428000328632492,1.9806361253932614
+188,"Caju, suco concentrado, envasado",Frutas e derivados,1,Vegetais e amiláceos,0.3523615051912954,2.2738948882817853
+189,"Caqui, chocolate, cru",Frutas e derivados,1,Vegetais e amiláceos,0.48711607724590156,1.3701278558483738
+190,"Carambola, crua",Frutas e derivados,1,Vegetais e amiláceos,0.5265992712842927,1.1305565642268516
+191,"Ciriguela, crua",Frutas e derivados,1,Vegetais e amiláceos,0.44956091407059245,1.051636985977805
+192,"Cupuaçu, cru",Frutas e derivados,1,Vegetais e amiláceos,0.4928639944015888,0.8114015559171855
+193,"Cupuaçu, polpa, congelada",Frutas e derivados,1,Vegetais e amiláceos,0.5441847588657539,0.9589003955557136
+194,"Figo, cru",Frutas e derivados,1,Vegetais e amiláceos,0.5674489741298807,0.8336293614873268
+195,"Figo, enlatado, em calda",Frutas e derivados,1,Vegetais e amiláceos,0.36094463646744,2.031381352440464
+196,"Fruta-pão, crua",Frutas e derivados,1,Vegetais e amiláceos,0.4695912040313774,1.3159332945887081
+197,"Goiaba, branca, com casca, crua",Frutas e derivados,1,Vegetais e amiláceos,0.4969907343480567,1.554398928468652
+198,"Goiaba, doce em pasta",Frutas e derivados,1,Vegetais e amiláceos,0.40309419980485406,1.643878164369077
+199,"Goiaba, doce, cascão",Frutas e derivados,1,Vegetais e amiláceos,0.3834326040596979,1.6297024362002164
+200,"Goiaba, vermelha, com casca, crua",Frutas e derivados,1,Vegetais e amiláceos,0.4947929111785105,1.609500625784828
+201,"Graviola, crua",Frutas e derivados,1,Vegetais e amiláceos,0.48263135462817813,1.0379843553329169
+202,"Graviola, polpa, congelada",Frutas e derivados,1,Vegetais e amiláceos,0.5528589128244423,0.9710067898683812
+203,"Jabuticaba, crua",Frutas e derivados,1,Vegetais e amiláceos,0.5573957945886617,0.9968405376908112
+204,"Jaca, crua",Frutas e derivados,1,Vegetais e amiláceos,0.4690407694911205,1.2232633951017349
+205,"Jambo, cru",Frutas e derivados,1,Vegetais e amiláceos,0.41786162431711465,1.4209122803183425
+206,"Jamelão, cru",Frutas e derivados,1,Vegetais e amiláceos,0.43964686030360495,2.3981654002517665
+207,"Kiwi, cru",Frutas e derivados,1,Vegetais e amiláceos,0.537224508871264,0.8430968967667274
+208,"Laranja, baía, crua",Frutas e derivados,1,Vegetais e amiláceos,0.5370247162791671,1.0648345533502095
+209,"Laranja, baía, suco",Frutas e derivados,1,Vegetais e amiláceos,0.5000973715399835,1.7038529757671856
+210,"Laranja, da terra, crua",Frutas e derivados,1,Vegetais e amiláceos,0.4951753231600812,1.1638671004468917
+211,"Laranja, da terra, suco",Frutas e derivados,1,Vegetais e amiláceos,0.5743600827104569,0.9945536832641537
+212,"Laranja, lima, crua",Frutas e derivados,1,Vegetais e amiláceos,0.5477555548335636,0.8782219310307554
+213,"Laranja, lima, suco",Frutas e derivados,1,Vegetais e amiláceos,0.5375820466591728,1.3969189153794341
+214,"Laranja, pêra, crua",Frutas e derivados,1,Vegetais e amiláceos,0.5505083992618929,1.038592818034069
+215,"Laranja, pêra, suco",Frutas e derivados,1,Vegetais e amiláceos,0.5014975009529112,1.76587217020933
+216,"Laranja, valência, crua",Frutas e derivados,1,Vegetais e amiláceos,0.5443765241719795,0.8173138179770885
+217,"Laranja, valência, suco",Frutas e derivados,1,Vegetais e amiláceos,0.53985160050548,1.4005859189556384
+219,"Limão, galego, suco",Frutas e derivados,1,Vegetais e amiláceos,0.4754979447463275,1.8949043122855829
+220,"Limão, tahiti, cru",Frutas e derivados,1,Vegetais e amiláceos,0.5042434362433129,1.0696269843438126
+221,"Maçã, Argentina, com casca, crua",Frutas e derivados,1,Vegetais e amiláceos,0.5090554615581763,1.671903782025022
+222,"Maçã, Fuji, com casca, crua",Frutas e derivados,1,Vegetais e amiláceos,0.34586934140769027,2.381902165726348
+223,"Macaúba, crua",Frutas e derivados,4,Grãos secos e sementes,-0.03194388149054214,3.375069990184361
+224,"Mamão, doce em calda, drenado",Frutas e derivados,1,Vegetais e amiláceos,0.4300563964203961,1.9982767623640372
+225,"Mamão, Formosa, cru",Frutas e derivados,1,Vegetais e amiláceos,0.537798835555267,0.8277196056110772
+226,"Mamão, Papaia, cru",Frutas e derivados,1,Vegetais e amiláceos,0.5202869889121932,1.0716998839246652
+227,"Mamão verde, doce em calda, drenado",Frutas e derivados,5,"Gorduras, açúcares e bebidas",-0.1027153002361095,2.950486974704794
+228,"Manga, Haden, crua",Frutas e derivados,1,Vegetais e amiláceos,0.5561261251480638,1.0841162670199145
+229,"Manga, Palmer, crua",Frutas e derivados,1,Vegetais e amiláceos,0.5567979587100442,0.8967200960856261
+230,"Manga, polpa, congelada",Frutas e derivados,1,Vegetais e amiláceos,0.5111957091885432,1.2618958080531062
+231,"Manga, Tommy Atkins, crua",Frutas e derivados,1,Vegetais e amiláceos,0.5675448746835658,1.0791571168094811
+232,"Maracujá, cru",Frutas e derivados,1,Vegetais e amiláceos,0.3703496548893958,1.503551178858018
+233,"Maracujá, polpa, congelada",Frutas e derivados,1,Vegetais e amiláceos,0.4825060123316344,1.2782052327093691
+234,"Maracujá, suco concentrado, envasado",Frutas e derivados,1,Vegetais e amiláceos,0.3982696103869193,1.8927527348663085
+235,"Melancia, crua",Frutas e derivados,1,Vegetais e amiláceos,0.5114757217683876,1.5793433049483472
+236,"Melão, cru",Frutas e derivados,1,Vegetais e amiláceos,0.4438643060414845,1.8489010256910428
+237,"Mexerica, Murcote, crua",Frutas e derivados,1,Vegetais e amiláceos,0.5378494915028709,0.9016396184066486
+238,"Mexerica, Rio, crua",Frutas e derivados,1,Vegetais e amiláceos,0.5533528763105693,0.8921677352838101
+239,"Morango, cru",Frutas e derivados,1,Vegetais e amiláceos,0.5801073946068657,0.7266197301966448
+240,"Nêspera, crua",Frutas e derivados,1,Vegetais e amiláceos,0.5512020304546086,1.2186494566696613
+241,"Pequi, cru",Frutas e derivados,1,Vegetais e amiláceos,0.14622406174928018,3.3924152493891206
+242,"Pêra, Park, crua",Frutas e derivados,1,Vegetais e amiláceos,0.5301316293731874,1.2743271570754022
+243,"Pêra, Williams, crua",Frutas e derivados,1,Vegetais e amiláceos,0.5471721215521667,1.3121823498835048
+244,"Pêssego, Aurora, cru",Frutas e derivados,1,Vegetais e amiláceos,0.5171136216164334,1.6602120908691558
+245,"Pêssego, enlatado, em calda",Frutas e derivados,1,Vegetais e amiláceos,0.46971085527469925,1.706209002205421
+246,"Pinha, crua",Frutas e derivados,1,Vegetais e amiláceos,0.4734778216812131,1.1806844849378708
+247,"Pitanga, crua",Frutas e derivados,1,Vegetais e amiláceos,0.5316266380958401,0.7692532359811336
+248,"Pitanga, polpa, congelada",Frutas e derivados,1,Vegetais e amiláceos,0.4855204288643103,1.5251290469542047
+249,"Romã, crua",Frutas e derivados,1,Vegetais e amiláceos,0.45225737377511205,1.6323394368287694
+250,"Tamarindo, cru",Frutas e derivados,1,Vegetais e amiláceos,0.2592729952835981,2.7232307389235477
+251,"Tangerina, Poncã, crua",Frutas e derivados,1,Vegetais e amiláceos,0.5612175298846469,1.1877197589616912
+252,"Tangerina, Poncã, suco",Frutas e derivados,1,Vegetais e amiláceos,0.44631982283417226,2.068171991863149
+253,"Tucumã, cru",Frutas e derivados,4,Grãos secos e sementes,0.022605437908708594,3.0060785985955705
+254,"Umbu, cru",Frutas e derivados,1,Vegetais e amiláceos,0.576302079699641,0.8978512818970875
+255,"Umbu, polpa, congelada",Frutas e derivados,1,Vegetais e amiláceos,0.5361800112080691,0.979331494617884
+256,"Uva, Itália, crua",Frutas e derivados,1,Vegetais e amiláceos,0.5389844087390881,1.4495143585329777
+257,"Uva, Rubi, crua",Frutas e derivados,1,Vegetais e amiláceos,0.49127747838412383,1.217876501033812
+258,"Uva, suco concentrado, envasado",Frutas e derivados,1,Vegetais e amiláceos,0.398120217585854,2.0029734652100046
+259,"Azeite, de dendê",Gorduras e óleos,5,"Gorduras, açúcares e bebidas",0.4958853280960299,3.0898497835414744
+260,"Azeite, de oliva, extra virgem",Gorduras e óleos,5,"Gorduras, açúcares e bebidas",0.4958853280960299,3.0898497835414744
+261,"Manteiga, com sal",Gorduras e óleos,5,"Gorduras, açúcares e bebidas",0.11244982102182918,4.03894278394474
+262,"Manteiga, sem sal",Gorduras e óleos,5,"Gorduras, açúcares e bebidas",0.30703085638241695,3.2192686520945877
+263,"Margarina, com óleo hidrogenado, com sal (65% de lipídeos)",Gorduras e óleos,5,"Gorduras, açúcares e bebidas",0.25100623458169724,3.143447899036199
+264,"Margarina, com óleo hidrogenado, sem sal (80% de lipídeos)",Gorduras e óleos,5,"Gorduras, açúcares e bebidas",0.42238453375571094,2.3105117867109546
+265,"Margarina, com óleo interesterificado, com sal (65% de lipídeos)",Gorduras e óleos,5,"Gorduras, açúcares e bebidas",0.2998226410635213,2.882393266110828
+266,"Margarina, com óleo interesterificado, sem sal (65% de lipídeos)",Gorduras e óleos,5,"Gorduras, açúcares e bebidas",0.3743076618161147,2.1877172420709146
+267,"Óleo, de babaçu",Gorduras e óleos,5,"Gorduras, açúcares e bebidas",0.4958853280960299,3.0898497835414744
+268,"Óleo, de canola",Gorduras e óleos,5,"Gorduras, açúcares e bebidas",0.4958853280960299,3.0898497835414744
+269,"Óleo, de girassol",Gorduras e óleos,5,"Gorduras, açúcares e bebidas",0.4958853280960299,3.0898497835414744
+270,"Óleo, de milho",Gorduras e óleos,5,"Gorduras, açúcares e bebidas",0.4958853280960299,3.0898497835414744
+271,"Óleo, de pequi",Gorduras e óleos,5,"Gorduras, açúcares e bebidas",0.4958853280960299,3.0898497835414744
+272,"Óleo, de soja",Gorduras e óleos,5,"Gorduras, açúcares e bebidas",0.4958853280960299,3.0898497835414744
+273,"Abadejo, filé, congelado, assado",Pescados e frutos do mar,2,Proteína animal,0.3446798600822042,1.943095029205811
+274,"Abadejo, filé, congelado, cozido",Pescados e frutos do mar,2,Proteína animal,0.31416818645080946,2.1502919186248333
+275,"Abadejo, filé, congelado, cru",Pescados e frutos do mar,2,Proteína animal,0.20626580349494103,2.587748982244359
+276,"Abadejo, filé, congelado, grelhado",Pescados e frutos do mar,2,Proteína animal,0.35357872348419134,2.154436911869697
+277,"Atum, conserva em óleo",Pescados e frutos do mar,2,Proteína animal,0.40758686490631457,1.4951709692261936
+278,"Atum, fresco, cru",Pescados e frutos do mar,2,Proteína animal,0.34199984950945234,2.123920976833566
+279,"Bacalhau, salgado, cru",Pescados e frutos do mar,2,Proteína animal,0.21913890436382552,3.189200237213542
+281,"Cação, posta, com farinha de trigo, frita",Pescados e frutos do mar,2,Proteína animal,0.29482706557440774,1.653368087713907
+282,"Cação, posta, cozida",Pescados e frutos do mar,2,Proteína animal,0.35811540617964754,2.015017780259125
+283,"Cação, posta, crua",Pescados e frutos do mar,2,Proteína animal,0.2803741633177175,2.331336616140541
+284,"Camarão, Rio Grande, grande, cozido",Pescados e frutos do mar,2,Proteína animal,0.32714033524098857,2.031719486783346
+285,"Camarão, Rio Grande, grande, cru",Pescados e frutos do mar,2,Proteína animal,0.24336457653624918,2.335870804506149
+286,"Camarão, Sete Barbas, sem cabeça, com casca, frito",Pescados e frutos do mar,2,Proteína animal,0.17085683178839617,3.4398702874169578
+287,"Caranguejo, cozido",Pescados e frutos do mar,2,Proteína animal,0.2511460602038396,3.2472509618901753
+288,"Corimba, cru",Pescados e frutos do mar,2,Proteína animal,0.34062793872135333,1.7210954753576162
+289,"Corimbatá, assado",Pescados e frutos do mar,2,Proteína animal,0.42864224212677454,1.308156937631065
+290,"Corimbatá, cozido",Pescados e frutos do mar,2,Proteína animal,0.39649411672995155,1.4464946822165716
+291,"Corvina de água doce, crua",Pescados e frutos do mar,2,Proteína animal,0.3267476705662272,1.9760746200667176
+293,"Corvina grande, assada",Pescados e frutos do mar,2,Proteína animal,0.3906581815504547,1.6062943359353428
+294,"Corvina grande, cozida",Pescados e frutos do mar,2,Proteína animal,0.3635167610936793,1.703447557003903
+295,"Dourada de água doce, fresca",Pescados e frutos do mar,2,Proteína animal,0.3754778233592667,1.7979852057464778
+296,"Lambari, congelado, cru",Pescados e frutos do mar,2,Proteína animal,0.2736813560119582,3.240311010714439
+297,"Lambari, congelado, frito",Pescados e frutos do mar,2,Proteína animal,0.26609326069267847,3.9792225569083315
+298,"Lambari, fresco, cru",Pescados e frutos do mar,2,Proteína animal,0.30370377373549656,2.646851540373713
+299,"Manjuba, com farinha de trigo, frita",Pescados e frutos do mar,2,Proteína animal,0.18887726933375354,3.560282216225254
+300,"Manjuba, frita",Pescados e frutos do mar,2,Proteína animal,0.3404670701150983,2.8684544768933833
+301,"Merluza, filé, assado",Pescados e frutos do mar,2,Proteína animal,0.3805923804794578,1.8015246002810053
+302,"Merluza, filé, cru",Pescados e frutos do mar,2,Proteína animal,0.3175161512153177,2.0813802135822694
+303,"Merluza, filé, frito",Pescados e frutos do mar,2,Proteína animal,0.4077247920966548,1.6623959183977544
+304,"Pescada, branca, crua",Pescados e frutos do mar,2,Proteína animal,0.324329459975206,1.9149795216405676
+305,"Pescada, branca, frita",Pescados e frutos do mar,2,Proteína animal,0.3286172570525147,2.46434315283413
+306,"Pescada, filé, com farinha de trigo, frito",Pescados e frutos do mar,2,Proteína animal,0.23963066235621652,1.8247156859866016
+307,"Pescada, filé, cru",Pescados e frutos do mar,2,Proteína animal,0.33432812666487755,1.9283396454373378
+308,"Pescada, filé, frito",Pescados e frutos do mar,2,Proteína animal,0.4121550337046469,1.6150226667391334
+309,"Pescada, filé, molho escabeche",Pescados e frutos do mar,3,Preparações e panificados,-0.04850151783054806,1.9085198971614725
+310,"Pescadinha, crua",Pescados e frutos do mar,2,Proteína animal,0.23224664249332458,2.7595073171309665
+311,"Pintado, assado",Pescados e frutos do mar,2,Proteína animal,0.41555853697416717,1.8013674701275095
+312,"Pintado, cru",Pescados e frutos do mar,2,Proteína animal,0.3224594719920551,2.1277105884986276
+313,"Pintado, grelhado",Pescados e frutos do mar,2,Proteína animal,0.38339291109800056,1.782862855329032
+314,"Porquinho, cru",Pescados e frutos do mar,2,Proteína animal,0.3374937735191991,1.9579107485452172
+315,"Salmão, filé, com pele, fresco, grelhado",Pescados e frutos do mar,2,Proteína animal,0.419279014230421,1.4839315606282668
+316,"Salmão, sem pele, fresco, cru",Pescados e frutos do mar,2,Proteína animal,0.36138265740828096,1.9485872069326233
+317,"Salmão, sem pele, fresco, grelhado",Pescados e frutos do mar,2,Proteína animal,0.4019221760477184,1.7819473554576093
+318,"Sardinha, assada",Pescados e frutos do mar,2,Proteína animal,0.31914153183809196,2.718363614071036
+319,"Sardinha, conserva em óleo",Pescados e frutos do mar,2,Proteína animal,0.2542907781929307,3.0420338133837888
+320,"Sardinha, frita",Pescados e frutos do mar,2,Proteína animal,0.3306720153546777,2.618696930587397
+321,"Sardinha, inteira, crua",Pescados e frutos do mar,2,Proteína animal,0.34771980380135764,1.8735329351466576
+322,"Tucunaré, filé, congelado, cru",Pescados e frutos do mar,2,Proteína animal,0.31657482541506815,2.059553517799638
+323,Apresuntado,Carnes e derivados,2,Proteína animal,0.2880058247340017,1.4077461505618785
+324,"Caldo de carne, tablete",Carnes e derivados,3,Preparações e panificados,0.22411235946627012,3.1210286323736973
+325,"Caldo de galinha, tablete",Carnes e derivados,3,Preparações e panificados,0.27345453460958435,3.1184036229368366
+326,"Carne, bovina, acém, moído, cozido",Carnes e derivados,2,Proteína animal,0.4519131545191507,2.3180162338218993
+327,"Carne, bovina, acém, moído, cru",Carnes e derivados,2,Proteína animal,0.4560211591504556,2.0042432841611184
+328,"Carne, bovina, acém, sem gordura, cozido",Carnes e derivados,2,Proteína animal,0.46130372562730326,2.1466277498571347
+329,"Carne, bovina, acém, sem gordura, cru",Carnes e derivados,2,Proteína animal,0.47776392682574087,1.633440841136043
+332,"Carne, bovina, bucho, cozido",Carnes e derivados,2,Proteína animal,0.3751582272465328,1.9406108016749632
+333,"Carne, bovina, bucho, cru",Carnes e derivados,2,Proteína animal,0.3671155775835953,1.9209839387139374
+334,"Carne, bovina, capa de contra-filé, com gordura, crua",Carnes e derivados,2,Proteína animal,0.509954851339718,1.180310504183175
+335,"Carne, bovina, capa de contra-filé, com gordura, grelhada",Carnes e derivados,2,Proteína animal,0.48498440918747,1.9402090016420186
+336,"Carne, bovina, capa de contra-filé, sem gordura, crua",Carnes e derivados,2,Proteína animal,0.49102779225773185,1.4947934029329324
+337,"Carne, bovina, capa de contra-filé, sem gordura, grelhada",Carnes e derivados,2,Proteína animal,0.4635987688241609,2.150895687741266
+338,"Carne, bovina, charque, cozido",Carnes e derivados,2,Proteína animal,0.370443714990892,2.5019627217683222
+339,"Carne, bovina, charque, cru",Carnes e derivados,2,Proteína animal,0.37641196402479427,2.084029244273312
+340,"Carne, bovina, contra-filé, à milanesa",Carnes e derivados,2,Proteína animal,0.26126796199315155,2.044001455840237
+341,"Carne, bovina, contra-filé de costela, cru",Carnes e derivados,2,Proteína animal,0.48312726203106754,1.6693443293312251
+342,"Carne, bovina, contra-filé de costela, grelhado",Carnes e derivados,2,Proteína animal,0.46890760190018455,2.199134187686957
+343,"Carne, bovina, contra-filé, com gordura, cru",Carnes e derivados,2,Proteína animal,0.5135460923345774,1.1809499578143594
+344,"Carne, bovina, contra-filé, com gordura, grelhado",Carnes e derivados,2,Proteína animal,0.504450308539614,1.7830756292543362
+345,"Carne, bovina, contra-filé, sem gordura, cru",Carnes e derivados,2,Proteína animal,0.5109757224229299,1.2882202837278238
+346,"Carne, bovina, contra-filé, sem gordura, grelhado",Carnes e derivados,2,Proteína animal,0.4929996074147299,1.8020132294631184
+347,"Carne, bovina, costela, assada",Carnes e derivados,2,Proteína animal,0.4654226125966567,1.7124912993559755
+349,"Carne, bovina, coxão duro, sem gordura, cozido",Carnes e derivados,2,Proteína animal,0.5009260302968768,1.6704343810780269
+350,"Carne, bovina, coxão duro, sem gordura, cru",Carnes e derivados,2,Proteína animal,0.49659739144408893,1.4037402630019076
+351,"Carne, bovina, coxão mole, sem gordura, cozido",Carnes e derivados,2,Proteína animal,0.48962016405679193,1.7940321467632154
+352,"Carne, bovina, coxão mole, sem gordura, cru",Carnes e derivados,2,Proteína animal,0.5051269973335276,1.321539171251009
+353,"Carne, bovina, cupim, assado",Carnes e derivados,2,Proteína animal,0.486852672590801,1.8014091444682707
+354,"Carne, bovina, cupim, cru",Carnes e derivados,2,Proteína animal,0.4741068804321127,1.3007224570381923
+355,"Carne, bovina, fígado, cru",Carnes e derivados,2,Proteína animal,0.39134491917154124,2.426081191635875
+356,"Carne, bovina, fígado, grelhado",Carnes e derivados,2,Proteína animal,0.35628073952639494,2.6916930100921563
+357,"Carne, bovina, filé mingnon, sem gordura, cru",Carnes e derivados,2,Proteína animal,0.493248877701173,1.4052800875867115
+358,"Carne, bovina, filé mingnon, sem gordura, grelhado",Carnes e derivados,2,Proteína animal,0.4943067069233365,1.7602480707176689
+359,"Carne, bovina, flanco, sem gordura, cozido",Carnes e derivados,2,Proteína animal,0.4712829997374047,1.9805113442222524
+360,"Carne, bovina, flanco, sem gordura, cru",Carnes e derivados,2,Proteína animal,0.4863371465381133,1.6337610460634677
+361,"Carne, bovina, fraldinha, com gordura, cozida",Carnes e derivados,2,Proteína animal,0.44662468381965575,2.2129807701151973
+362,"Carne, bovina, fraldinha, com gordura, crua",Carnes e derivados,2,Proteína animal,0.4784292474265877,1.6412650518452228
+363,"Carne, bovina, lagarto, cozido",Carnes e derivados,2,Proteína animal,0.46549014237807673,2.0770107332976093
+364,"Carne, bovina, lagarto, cru",Carnes e derivados,2,Proteína animal,0.49052399809739705,1.30634169774019
+365,"Carne, bovina, língua, cozida",Carnes e derivados,2,Proteína animal,0.47639535350351686,1.642028150919268
+366,"Carne, bovina, língua, crua",Carnes e derivados,2,Proteína animal,0.5102466950407267,1.1761860814293061
+367,"Carne, bovina, maminha, crua",Carnes e derivados,2,Proteína animal,0.4910556295859167,1.44567780345599
+368,"Carne, bovina, maminha, grelhada",Carnes e derivados,2,Proteína animal,0.46175688254983077,2.043403759651764
+369,"Carne, bovina, miolo de alcatra, sem gordura, cru",Carnes e derivados,2,Proteína animal,0.4970304687838913,1.4310069772180707
+370,"Carne, bovina, miolo de alcatra, sem gordura, grelhado",Carnes e derivados,2,Proteína animal,0.4854509282151181,1.9007528683382013
+371,"Carne, bovina, músculo, sem gordura, cozido",Carnes e derivados,2,Proteína animal,0.468668031587294,1.9813324994737656
+372,"Carne, bovina, músculo, sem gordura, cru",Carnes e derivados,2,Proteína animal,0.4968493105888338,1.4170001448540368
+373,"Carne, bovina, paleta, com gordura, crua",Carnes e derivados,2,Proteína animal,0.5012403796718055,1.3824097801096666
+374,"Carne, bovina, paleta, sem gordura, cozida",Carnes e derivados,2,Proteína animal,0.47533297563772126,1.9224725435185264
+375,"Carne, bovina, paleta, sem gordura, crua",Carnes e derivados,2,Proteína animal,0.4929397930809824,1.3654529498472485
+376,"Carne, bovina, patinho, sem gordura, cru",Carnes e derivados,2,Proteína animal,0.48184015314492723,1.6968237932502255
+377,"Carne, bovina, patinho, sem gordura, grelhado",Carnes e derivados,2,Proteína animal,0.4525736501359452,2.406917197913861
+378,"Carne, bovina, peito, sem gordura, cozido",Carnes e derivados,2,Proteína animal,0.48285728276832873,1.631470390091891
+379,"Carne, bovina, peito, sem gordura, cru",Carnes e derivados,2,Proteína animal,0.47891227075350945,1.3240073376964117
+380,"Carne, bovina, picanha, com gordura, crua",Carnes e derivados,2,Proteína animal,0.4734852072829237,1.7411070791009144
+381,"Carne, bovina, picanha, com gordura, grelhada",Carnes e derivados,2,Proteína animal,0.4692161976627417,2.090937117352693
+382,"Carne, bovina, picanha, sem gordura, crua",Carnes e derivados,2,Proteína animal,0.48887062801814335,1.6560085854898206
+383,"Carne, bovina, picanha, sem gordura, grelhada",Carnes e derivados,2,Proteína animal,0.45606161021642627,2.3253670004665143
+384,"Carne, bovina, seca, cozida",Carnes e derivados,2,Proteína animal,0.35430563212278393,2.6375506281911476
+385,"Carne, bovina, seca, crua",Carnes e derivados,2,Proteína animal,0.3693117238282206,2.099560312075943
+386,"Coxinha de frango, frita",Carnes e derivados,3,Preparações e panificados,0.3369228416511642,1.4656477500643024
+389,"Empada de frango, pré-cozida, assada",Carnes e derivados,3,Preparações e panificados,0.3265541761100613,1.3310743466287216
+390,"Empada, de frango, pré-cozida",Carnes e derivados,3,Preparações e panificados,0.28901968024589886,1.6007603905377554
+391,"Frango, asa, com pele, crua",Carnes e derivados,2,Proteína animal,0.4682957640252419,1.0165621593082985
+392,"Frango, caipira, inteiro, com pele, cozido",Carnes e derivados,2,Proteína animal,0.49924752356056795,0.741938231582341
+393,"Frango, caipira, inteiro, sem pele, cozido",Carnes e derivados,2,Proteína animal,0.46070916779760607,1.210231843125674
+394,"Frango, coração, cru",Carnes e derivados,2,Proteína animal,0.4213747039890446,1.794881059243052
+395,"Frango, coração, grelhado",Carnes e derivados,2,Proteína animal,0.3983573925481,2.3349294662455127
+396,"Frango, coxa, com pele, assada",Carnes e derivados,2,Proteína animal,0.5379249478234743,0.8112125806385752
+397,"Frango, coxa, com pele, crua",Carnes e derivados,2,Proteína animal,0.5059383837862808,0.806384339200299
+398,"Frango, coxa, sem pele, cozida",Carnes e derivados,2,Proteína animal,0.5057418241194112,0.9458501309226732
+399,"Frango, coxa, sem pele, crua",Carnes e derivados,2,Proteína animal,0.5023339545902756,0.8553346407566773
+400,"Frango, fígado, cru",Carnes e derivados,2,Proteína animal,0.34707267501046885,3.0364664412267213
+401,"Frango, filé, à milanesa",Carnes e derivados,2,Proteína animal,0.2126703340453904,1.9474204258736705
+402,"Frango, inteiro, com pele, cru",Carnes e derivados,2,Proteína animal,0.4471285991971813,1.2965943936953175
+403,"Frango, inteiro, sem pele, assado",Carnes e derivados,2,Proteína animal,0.507685834335625,0.9156097422885121
+404,"Frango, inteiro, sem pele, cozido",Carnes e derivados,2,Proteína animal,0.46686029592203665,1.2013148586398916
+405,"Frango, inteiro, sem pele, cru",Carnes e derivados,2,Proteína animal,0.4596270923408283,1.2170408288667214
+406,"Frango, peito, com pele, assado",Carnes e derivados,2,Proteína animal,0.47862183897096283,1.3029175399704784
+407,"Frango, peito, com pele, cru",Carnes e derivados,2,Proteína animal,0.4195353327789039,1.5324932607443573
+408,"Frango, peito, sem pele, cozido",Carnes e derivados,2,Proteína animal,0.4221587181436818,1.6952562127481847
+409,"Frango, peito, sem pele, cru",Carnes e derivados,2,Proteína animal,0.40255287277049634,1.675805073686645
+410,"Frango, peito, sem pele, grelhado",Carnes e derivados,2,Proteína animal,0.4174332170540531,1.8400854140989036
+411,"Frango, sobrecoxa, com pele, assada",Carnes e derivados,2,Proteína animal,0.5356764507905387,0.7472915919720192
+412,"Frango, sobrecoxa, com pele, crua",Carnes e derivados,2,Proteína animal,0.45049694484296093,1.219325917743881
+413,"Frango, sobrecoxa, sem pele, assada",Carnes e derivados,2,Proteína animal,0.5388085107799616,0.6787545559348399
+414,"Frango, sobrecoxa, sem pele, crua",Carnes e derivados,2,Proteína animal,0.49861798219631115,0.8919016185420068
+418,"Lingüiça, frango, crua",Carnes e derivados,2,Proteína animal,0.353825786225971,1.7450386803282079
+419,"Lingüiça, frango, frita",Carnes e derivados,2,Proteína animal,0.4083493960022163,1.5155422506565377
+420,"Lingüiça, frango, grelhada",Carnes e derivados,2,Proteína animal,0.3993323870635399,1.5532836767473208
+421,"Lingüiça, porco, crua",Carnes e derivados,2,Proteína animal,0.3822337969134931,1.7229190918389687
+422,"Lingüiça, porco, frita",Carnes e derivados,2,Proteína animal,0.4444794504584682,1.583656692609946
+423,"Lingüiça, porco, grelhada",Carnes e derivados,2,Proteína animal,0.4487506388330975,1.648315620626551
+424,Mortadela,Carnes e derivados,2,Proteína animal,0.17261929301611964,2.074295004305775
+425,"Peru, congelado, assado",Carnes e derivados,2,Proteína animal,0.4263217448687445,1.292357768293232
+426,"Peru, congelado, cru",Carnes e derivados,2,Proteína animal,0.4067900234202328,1.4449725893751577
+427,"Porco, bisteca, crua",Carnes e derivados,2,Proteína animal,0.4734291466197167,1.1817847865457172
+428,"Porco, bisteca, frita",Carnes e derivados,2,Proteína animal,0.46354424286161394,1.3512488336013257
+429,"Porco, bisteca, grelhada",Carnes e derivados,2,Proteína animal,0.4955067639592568,0.9221807656881087
+430,"Porco, costela, assada",Carnes e derivados,2,Proteína animal,0.49977339687676153,1.1682434151217476
+431,"Porco, costela, crua",Carnes e derivados,2,Proteína animal,0.4956512372089178,0.7544267361266465
+432,"Porco, lombo, assado",Carnes e derivados,2,Proteína animal,0.49826020418619515,0.9734578776726887
+433,"Porco, lombo, cru",Carnes e derivados,2,Proteína animal,0.4368153409314632,1.5158423217944244
+434,"Porco, orelha, salgada, crua",Carnes e derivados,2,Proteína animal,0.22762790800145336,2.905302945608803
+435,"Porco, pernil, assado",Carnes e derivados,2,Proteína animal,0.5271297049775806,0.9483721577557486
+436,"Porco, pernil, cru",Carnes e derivados,2,Proteína animal,0.5032753028505417,0.5412570523812487
+437,"Porco, rabo, salgado, cru",Carnes e derivados,2,Proteína animal,0.1813371371618164,3.1081721651630283
+438,"Presunto, com capa de gordura",Carnes e derivados,2,Proteína animal,0.3427956393207553,1.410648742555214
+439,"Presunto, sem capa de gordura",Carnes e derivados,2,Proteína animal,0.2876373962843359,1.5685790971904308
+440,"Quibe, assado",Carnes e derivados,2,Proteína animal,0.10028434640985315,2.541188643151891
+441,"Quibe, cru",Carnes e derivados,3,Preparações e panificados,-0.06354970904194675,2.2988182189142887
+443,Salame,Carnes e derivados,2,Proteína animal,0.32124628201760064,2.2111193170254375
+444,"Toucinho, cru",Carnes e derivados,2,Proteína animal,0.15737412385249674,3.5228773622127574
+445,"Toucinho, frito",Carnes e derivados,2,Proteína animal,0.35270584121011295,2.0744915145491074
+446,"Bebida láctea, pêssego",Leite e derivados,3,Preparações e panificados,-0.043356700200870346,2.3717895670259592
+447,Creme de Leite,Leite e derivados,3,Preparações e panificados,0.056863529186281424,2.7627470671281618
+448,"Iogurte, natural",Leite e derivados,3,Preparações e panificados,0.06325743094864573,2.715231135416991
+449,"Iogurte, natural, desnatado",Leite e derivados,3,Preparações e panificados,-0.024898568502437227,2.6663902741703187
+451,"Iogurte, sabor morango",Leite e derivados,3,Preparações e panificados,0.005887239612442994,2.4086775149900945
+452,"Iogurte, sabor pêssego",Leite e derivados,3,Preparações e panificados,0.00022650767063916798,2.1949142356489477
+453,"Leite, condensado",Leite e derivados,3,Preparações e panificados,0.1439963941262618,2.6235284155724683
+454,"Leite, de cabra",Leite e derivados,3,Preparações e panificados,0.12183892573803957,2.2856559770976608
+455,"Leite, de vaca, achocolatado",Leite e derivados,3,Preparações e panificados,0.06282747248501065,1.5319077348693853
+456,"Leite, de vaca, desnatado, pó",Leite e derivados,4,Grãos secos e sementes,-0.03664144238096731,4.763505880813763
+459,"Leite, de vaca, integral, pó",Leite e derivados,2,Proteína animal,0.0996609803843865,4.306133530703373
+460,"Leite, fermentado",Leite e derivados,1,Vegetais e amiláceos,0.16486871270851242,2.420238518151571
+461,"Queijo, minas, frescal",Leite e derivados,2,Proteína animal,0.061858500330849026,3.2962850520849365
+462,"Queijo, minas, meia cura",Leite e derivados,2,Proteína animal,0.18287542086510852,3.149111683617601
+463,"Queijo, mozarela",Leite e derivados,2,Proteína animal,0.1775931116487866,3.4375657023165282
+464,"Queijo, parmesão",Leite e derivados,2,Proteína animal,0.2178216973863532,3.695601432717028
+465,"Queijo, pasteurizado",Leite e derivados,2,Proteína animal,0.12140879853410401,2.9330796989166736
+466,"Queijo, petit suisse, morango",Leite e derivados,3,Preparações e panificados,0.056260696327898756,3.3454533506951494
+467,"Queijo, prato",Leite e derivados,2,Proteína animal,0.19858232742725052,3.431967034291575
+468,"Queijo, requeijão, cremoso",Leite e derivados,2,Proteína animal,0.14523012248299091,2.8292882786872675
+469,"Queijo, ricota",Leite e derivados,3,Preparações e panificados,-0.05311783882518037,2.8215040316875037
+470,"Bebida isotônica, sabores variados",Bebidas (alcoólicas e não alcoólicas),5,"Gorduras, açúcares e bebidas",0.20060513781401182,2.401178129964167
+471,"Café, infusão 10%",Bebidas (alcoólicas e não alcoólicas),1,Vegetais e amiláceos,0.44582412418611767,2.1953982122429068
+473,"Cana, caldo de",Bebidas (alcoólicas e não alcoólicas),1,Vegetais e amiláceos,0.2696818731056178,2.671999594188819
+474,"Cerveja, pilsen",Bebidas (alcoólicas e não alcoólicas),1,Vegetais e amiláceos,0.2916208204357595,2.4244079756654555
+475,"Chá, erva-doce, infusão 5%",Bebidas (alcoólicas e não alcoólicas),5,"Gorduras, açúcares e bebidas",0.23604358759066016,2.2221099811668874
+476,"Chá, mate, infusão 5%",Bebidas (alcoólicas e não alcoólicas),5,"Gorduras, açúcares e bebidas",0.28156665169137046,2.36420865538319
+477,"Chá, preto, infusão 5%",Bebidas (alcoólicas e não alcoólicas),5,"Gorduras, açúcares e bebidas",0.20305449451158536,2.503345650453684
+478,"Coco, água de",Bebidas (alcoólicas e não alcoólicas),1,Vegetais e amiláceos,0.4380438449626289,2.1705703794357607
+479,"Refrigerante, tipo água tônica",Bebidas (alcoólicas e não alcoólicas),5,"Gorduras, açúcares e bebidas",0.4045775142196447,2.0572563546172593
+480,"Refrigerante, tipo cola",Bebidas (alcoólicas e não alcoólicas),5,"Gorduras, açúcares e bebidas",0.3242381667680954,2.355672965063263
+481,"Refrigerante, tipo guaraná",Bebidas (alcoólicas e não alcoólicas),5,"Gorduras, açúcares e bebidas",0.4134014037160127,2.1663124909128384
+482,"Refrigerante, tipo laranja",Bebidas (alcoólicas e não alcoólicas),5,"Gorduras, açúcares e bebidas",0.19691672785963682,2.113259427009679
+483,"Refrigerante, tipo limão",Bebidas (alcoólicas e não alcoólicas),5,"Gorduras, açúcares e bebidas",0.34734215997988654,1.9450226208090644
+484,"Omelete, de queijo",Ovos e derivados,2,Proteína animal,0.3409431535042939,2.017999185072058
+485,"Ovo, de codorna, inteiro, cru",Ovos e derivados,2,Proteína animal,0.3360781521379736,2.1338701489121403
+486,"Ovo, de galinha, clara, cozida, 10 minutos",Ovos e derivados,1,Vegetais e amiláceos,0.13717543473725757,3.324148815812978
+487,"Ovo, de galinha, gema, cozida, 10 minutos",Ovos e derivados,2,Proteína animal,0.32029101864269977,2.634035479839538
+488,"Ovo, de galinha, inteiro, cozido, 10 minutos",Ovos e derivados,2,Proteína animal,0.38004809098244313,1.4255744028509767
+489,"Ovo, de galinha, inteiro, cru",Ovos e derivados,2,Proteína animal,0.34860621141321224,1.4149033564202351
+490,"Ovo, de galinha, inteiro, frito",Ovos e derivados,2,Proteína animal,0.3801612438761852,1.6942874734279805
+491,"Achocolatado, pó",Produtos açucarados,4,Grãos secos e sementes,0.1338403804176261,1.8253683578121946
+492,"Açúcar, cristal",Produtos açucarados,5,"Gorduras, açúcares e bebidas",0.22186415088181669,2.986349888830686
+493,"Açúcar, mascavo",Produtos açucarados,4,Grãos secos e sementes,-0.04078343861402207,4.143817483666667
+494,"Açúcar, refinado",Produtos açucarados,5,"Gorduras, açúcares e bebidas",0.24299719841901507,2.6926336251681655
+495,"Chocolate, ao leite",Produtos açucarados,3,Preparações e panificados,0.10382092574592437,2.5902955184304726
+496,"Chocolate, ao leite, com castanha do Pará",Produtos açucarados,4,Grãos secos e sementes,-0.04013182686426253,2.625856539049327
+497,"Chocolate, ao leite, dietético",Produtos açucarados,4,Grãos secos e sementes,0.032183781552874394,2.359478793557269
+498,"Chocolate, meio amargo",Produtos açucarados,4,Grãos secos e sementes,0.19348858259914226,1.679036298954152
+499,Cocada branca,Produtos açucarados,3,Preparações e panificados,0.09722163230426956,2.4477903473765346
+500,"Doce, de abóbora, cremoso",Produtos açucarados,1,Vegetais e amiláceos,0.4730124611003086,1.503714945987343
+501,"Doce, de leite, cremoso",Produtos açucarados,3,Preparações e panificados,0.21812307432673916,2.369005412454382
+502,"Geléia, mocotó, natural",Produtos açucarados,5,"Gorduras, açúcares e bebidas",0.3290204896352608,2.330730493068071
+503,Glicose de milho,Produtos açucarados,5,"Gorduras, açúcares e bebidas",0.1718096011768208,2.684290048064244
+504,Maria mole,Produtos açucarados,1,Vegetais e amiláceos,0.2577073509443833,2.6493893452537787
+505,"Maria mole, coco queimado",Produtos açucarados,1,Vegetais e amiláceos,0.2691133257962644,2.469647260095658
+506,Marmelada,Produtos açucarados,1,Vegetais e amiláceos,0.36282764438417536,1.8178931335503765
+507,"Mel, de abelha",Produtos açucarados,1,Vegetais e amiláceos,0.3707192722363232,2.4351250059115626
+508,Melado,Produtos açucarados,1,Vegetais e amiláceos,0.08428472083481445,4.175546793290388
+509,Quindim,Produtos açucarados,3,Preparações e panificados,0.15983510459219266,2.489197288621272
+510,Rapadura,Produtos açucarados,1,Vegetais e amiláceos,0.08464753973064527,3.4356931175558247
+511,"Café, pó, torrado",Miscelâneas,4,Grãos secos e sementes,0.34795701446186156,3.0533384556435412
+512,"Capuccino, pó",Miscelâneas,4,Grãos secos e sementes,0.011079014836976629,2.892858956024865
+514,"Fermento, biológico, levedura, tablete",Miscelâneas,4,Grãos secos e sementes,0.08062457352188049,3.1904476892359583
+515,"Gelatina, sabores variados, pó",Miscelâneas,5,"Gorduras, açúcares e bebidas",0.04529060849534107,3.7556163837889582
+518,Shoyu,Miscelâneas,3,Preparações e panificados,0.11901801913083798,2.6883292174897937
+520,"Azeitona, preta, conserva",Outros alimentos industrializados,3,Preparações e panificados,0.17902213543749068,3.3510333747495857
+521,"Azeitona, verde, conserva",Outros alimentos industrializados,3,Preparações e panificados,0.04981875983723896,3.612354871316035
+522,"Chantilly, spray, com gordura vegetal",Outros alimentos industrializados,5,"Gorduras, açúcares e bebidas",0.3235752882351545,1.9971955170025641
+523,"Leite, de coco",Outros alimentos industrializados,3,Preparações e panificados,-0.0889158504075145,2.671147318759534
+524,"Maionese, tradicional com ovos",Outros alimentos industrializados,5,"Gorduras, açúcares e bebidas",0.16921861131760219,3.0404908938702295
+525,Acarajé,Alimentos preparados,4,Grãos secos e sementes,-0.07065594431495499,2.538476346011827
+526,Arroz carreteiro,Alimentos preparados,3,Preparações e panificados,0.061106185295814366,2.2076618383602806
+527,"Baião de dois, arroz e feijão-de-corda",Alimentos preparados,3,Preparações e panificados,0.16861708294316718,1.1587001529936096
+528,Barreado,Alimentos preparados,2,Proteína animal,0.4727914384025041,1.4140926579631865
+529,"Bife à cavalo, com contra filé",Alimentos preparados,2,Proteína animal,0.5028620601768131,1.174176161807213
+530,Bolinho de arroz,Alimentos preparados,3,Preparações e panificados,0.24629770378841903,1.7118416966476988
+531,Camarão à baiana,Alimentos preparados,2,Proteína animal,0.14786188414368506,1.906927184273348
+532,"Charuto, de repolho",Alimentos preparados,3,Preparações e panificados,0.01569428435032237,1.9840980161446198
+533,"Cuscuz, de milho, cozido com sal",Alimentos preparados,5,"Gorduras, açúcares e bebidas",-0.06967481175391263,3.1796531890952378
+534,"Cuscuz, paulista",Alimentos preparados,3,Preparações e panificados,0.09443415055561759,2.0675869750187856
+535,"Cuxá, molho",Alimentos preparados,3,Preparações e panificados,0.17844352895098833,2.0356444312020487
+536,Dobradinha,Alimentos preparados,2,Proteína animal,0.3640442303583683,1.965433433990859
+539,Feijão tropeiro mineiro,Alimentos preparados,3,Preparações e panificados,0.11314628963650879,2.161020175438713
+540,Feijoada,Alimentos preparados,3,Preparações e panificados,0.23285676883187828,1.6219786131777596
+541,"Frango, com açafrão",Alimentos preparados,2,Proteína animal,0.177263456656549,1.85445911726715
+542,"Macarrão, molho bolognesa",Alimentos preparados,3,Preparações e panificados,-0.1097634930238335,2.0268956743652877
+543,Maniçoba,Alimentos preparados,3,Preparações e panificados,-0.01585809399747301,2.3371984684769163
+544,Quibebe,Alimentos preparados,3,Preparações e panificados,0.11963463601707851,1.8269648815122428
+545,"Salada, de legumes, com maionese",Alimentos preparados,3,Preparações e panificados,0.018304106987586125,2.035391907407028
+546,"Salada, de legumes, cozida no vapor",Alimentos preparados,1,Vegetais e amiláceos,0.4632622844151073,0.9370881868083415
+547,"Salpicão, de frango",Alimentos preparados,2,Proteína animal,0.10103571489324997,2.1792517845464845
+549,Tabule,Alimentos preparados,1,Vegetais e amiláceos,0.46321273619756725,0.8126897968749628
+550,Tacacá,Alimentos preparados,3,Preparações e panificados,-0.061279811481883335,2.5714386818659647
+551,"Tapioca, com manteiga",Alimentos preparados,5,"Gorduras, açúcares e bebidas",0.010829810235869776,3.335786610183715
+552,"Tucupi, com pimenta-de-cheiro",Alimentos preparados,1,Vegetais e amiláceos,0.2801902096416493,2.0990316632015165
+553,Vaca atolada,Alimentos preparados,3,Preparações e panificados,0.2000382869012021,1.507498651999424
+554,Vatapá,Alimentos preparados,3,Preparações e panificados,0.12178906582254928,1.9353813131992998
+555,Virado à paulista,Alimentos preparados,3,Preparações e panificados,0.09552798225128968,1.895912204175773
+556,Yakisoba,Alimentos preparados,3,Preparações e panificados,0.2310821828429388,1.4127531494044163
+557,"Amendoim, grão, cru",Leguminosas e derivados,4,Grãos secos e sementes,0.1683536835727639,3.9891892045869723
+558,"Amendoim, torrado, salgado",Leguminosas e derivados,4,Grãos secos e sementes,0.12690151254175902,2.692148975667704
+559,"Ervilha, em vagem",Leguminosas e derivados,4,Grãos secos e sementes,-0.14603341368777786,2.8066712986279008
+560,"Ervilha, enlatada, drenada",Leguminosas e derivados,3,Preparações e panificados,0.12547194395704275,1.8125115070911746
+561,"Feijão, carioca, cozido",Leguminosas e derivados,1,Vegetais e amiláceos,0.2222713821013256,2.415487675838348
+562,"Feijão, carioca, cru",Leguminosas e derivados,4,Grãos secos e sementes,0.4195630624188829,2.424463297038644
+563,"Feijão, fradinho, cozido",Leguminosas e derivados,1,Vegetais e amiláceos,0.24439563431028583,2.3417398632700284
+564,"Feijão, fradinho, cru",Leguminosas e derivados,4,Grãos secos e sementes,0.4295422495126529,1.8141164332449675
+565,"Feijão, jalo, cozido",Leguminosas e derivados,4,Grãos secos e sementes,-0.06803803431075633,2.585569538775367
+566,"Feijão, jalo, cru",Leguminosas e derivados,4,Grãos secos e sementes,0.4111496756333545,2.2356377164167203
+567,"Feijão, preto, cozido",Leguminosas e derivados,1,Vegetais e amiláceos,0.21575604774986742,2.4383281967703234
+568,"Feijão, preto, cru",Leguminosas e derivados,4,Grãos secos e sementes,0.4180685850725904,2.4163448909936474
+569,"Feijão, rajado, cozido",Leguminosas e derivados,1,Vegetais e amiláceos,0.19116401000009273,2.6886747200545478
+570,"Feijão, rajado, cru",Leguminosas e derivados,4,Grãos secos e sementes,0.3866896869199951,2.882685143495685
+571,"Feijão, rosinha, cozido",Leguminosas e derivados,1,Vegetais e amiláceos,0.2248027751669113,2.2554737341226394
+572,"Feijão, rosinha, cru",Leguminosas e derivados,4,Grãos secos e sementes,0.41291652997567857,1.8995458076221043
+573,"Feijão, roxo, cozido",Leguminosas e derivados,1,Vegetais e amiláceos,0.2000770788690251,2.7201876534120415
+574,"Feijão, roxo, cru",Leguminosas e derivados,4,Grãos secos e sementes,0.42115510713676924,2.28979873387356
+575,"Grão-de-bico, cru",Leguminosas e derivados,4,Grãos secos e sementes,0.42999156911349745,1.3337563111614386
+576,"Guandu, cru",Leguminosas e derivados,4,Grãos secos e sementes,0.357404583475723,2.0565039838393626
+577,"Lentilha, cozida",Leguminosas e derivados,1,Vegetais e amiláceos,0.21668651458608673,2.4219092563503617
+578,"Lentilha, crua",Leguminosas e derivados,4,Grãos secos e sementes,0.38436320942838714,2.2811369535964947
+579,"Paçoca, amendoim",Leguminosas e derivados,4,Grãos secos e sementes,0.03623776041673614,2.379489320818742
+580,"Pé-de-moleque, amendoim",Leguminosas e derivados,4,Grãos secos e sementes,0.04372254578652684,2.27330337879316
+581,"Soja, farinha",Leguminosas e derivados,4,Grãos secos e sementes,0.4114614768615694,2.9659012029813816
+582,"Soja, extrato solúvel, natural, fluido",Leguminosas e derivados,1,Vegetais e amiláceos,0.16519484561635828,1.901523518700735
+583,"Soja, extrato solúvel, pó",Leguminosas e derivados,4,Grãos secos e sementes,0.36109598106010715,2.7533145588191124
+584,"Soja, queijo (tofu)",Leguminosas e derivados,3,Preparações e panificados,-0.0895608108848506,2.855072615208242
+585,"Tremoço, cru",Leguminosas e derivados,4,Grãos secos e sementes,0.38203878596587554,2.2047493458096485
+586,"Tremoço, em conserva",Leguminosas e derivados,3,Preparações e panificados,0.12335735011068238,3.9400672854179133
+587,"Amêndoa, torrada, salgada",Nozes e sementes,4,Grãos secos e sementes,0.30227711467993096,2.316307152653363
+588,"Castanha-de-caju, torrada, salgada",Nozes e sementes,4,Grãos secos e sementes,0.2776156816231415,2.5348276126437352
+589,"Castanha-do-Brasil, crua",Nozes e sementes,4,Grãos secos e sementes,0.32314612568459655,2.8527779487090417
+590,"Coco, cru",Nozes e sementes,3,Preparações e panificados,0.09551244131243276,2.9259328020571673
+592,"Farinha, de mesocarpo de babaçu, crua",Nozes e sementes,4,Grãos secos e sementes,0.12564485263921074,3.9759458100799216
+593,"Gergelim, semente",Nozes e sementes,4,Grãos secos e sementes,0.3643135840663723,3.0535868148194347
+594,"Linhaça, semente",Nozes e sementes,4,Grãos secos e sementes,0.40273584079600255,2.642422769501622
+595,"Pinhão, cozido",Nozes e sementes,4,Grãos secos e sementes,-0.13041342040272902,3.1531580579052467
+596,"Pupunha, cozida",Nozes e sementes,1,Vegetais e amiláceos,0.189823802541932,2.2903052778049164
+597,"Noz, crua",Nozes e sementes,4,Grãos secos e sementes,0.26778260752925476,2.12788132040232

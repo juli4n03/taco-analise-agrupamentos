@@ -1,0 +1,17 @@
+Escala,Posição,Alimento,Dist. ao centro,% da SQT,Variável dominante,z
+Z-score (escala original),1,"Coentro, folhas desidratadas",24.420193088505357,8.688022005825827,Fe,18.1822970230338
+Z-score (escala original),2,"Caldo de galinha, tablete",14.898989322214721,3.2339726518570555,Na,14.711939220939483
+Z-score (escala original),3,"Caldo de carne, tablete",14.680646087052143,3.139880092268056,Na,14.631751984430682
+Z-score (escala original),4,"Ovo, de galinha, gema, cozida, 10 minutos",14.247622099926224,2.957382510231733,Colest.,14.015385037584853
+Z-score (escala original),5,"Leite, de vaca, desnatado, pó",13.428351001162358,2.627048522879052,P,9.242606507551448
+Z-score (escala original),6,"Lambari, congelado, frito",12.650860529724078,2.3316473214238136,Ca,10.598085585390686
+Z-score (escala original),7,"Mingau tradicional, pó",12.626114617071261,2.322534532683866,Fe,9.213742042185908
+Z-score (escala original),8,"Café, pó, torrado",11.524166272799391,1.9348252955001022,Fibra,9.533772087696532
+log(1+x) + Z-score,1,"Coentro, folhas desidratadas",9.145535769962148,1.218543480764236,Fe,6.404428906510111
+log(1+x) + Z-score,2,"Mingau tradicional, pó",8.544683647360236,1.0636890826553822,Fe,5.297397596889613
+log(1+x) + Z-score,3,"Óleo, de girassol",7.4948426745381385,0.818366356586218,K,-4.2827905195014315
+log(1+x) + Z-score,4,"Óleo, de pequi",7.4948426745381385,0.818366356586218,K,-4.2827905195014315
+log(1+x) + Z-score,5,"Azeite, de oliva, extra virgem",7.4948426745381385,0.818366356586218,K,-4.2827905195014315
+log(1+x) + Z-score,6,"Óleo, de canola",7.4948426745381385,0.818366356586218,K,-4.2827905195014315
+log(1+x) + Z-score,7,"Óleo, de babaçu",7.4948426745381385,0.818366356586218,K,-4.2827905195014315
+log(1+x) + Z-score,8,"Azeite, de dendê",7.4948426745381385,0.818366356586218,K,-4.2827905195014315

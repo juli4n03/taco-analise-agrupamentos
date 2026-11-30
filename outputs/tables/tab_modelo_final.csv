@@ -1,0 +1,13 @@
+Medida,Valor
+K,5.0
+SQT,6864.0
+SQI Ward,2838.752664277354
+SQI Ward → k-médias,2670.505721474616
+SQI k-médias++ (100 partidas),2668.053717581376
+R² Ward (%),58.642880765190064
+R² final (%),61.094030864297544
+Alimentos que trocaram de grupo,58.0
+ARI Ward vs final,0.797878798722418
+ARI final vs k-médias++,0.9337219502600117
+Silhueta média,0.32584119391609717
+Alimentos com silhueta < 0,34.0

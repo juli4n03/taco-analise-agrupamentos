@@ -1,0 +1,12 @@
+Diagnóstico,Valor
+U+P+L+C+Cinzas: média (g),100.00924956369983
+U+P+L+C+Cinzas: desvio-padrão (g),0.5445871235730079
+U+P+L+C+Cinzas: % entre 99 e 101 g,92.67015706806284
+"r(Energia, 4P+9L+4(C-Fibra))",0.9940303192575526
+R² Energia ~ P+L+C (sem intercepto),0.99732018936127
+Coef. Proteína (kcal/g),4.2835982573040114
+Coef. Lipídios (kcal/g),8.764967335174413
+Coef. Carboidrato (kcal/g),3.8586089286010425
+"r(Cinzas, Sódio)",0.9572760546770579
+"r(log Cinzas, log Sódio)",0.635842872511252
+Alimentos com Fibra > Carboidrato,7.0

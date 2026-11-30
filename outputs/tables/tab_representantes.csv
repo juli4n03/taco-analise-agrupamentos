@@ -1,0 +1,26 @@
+Grupo,Alimento,Grupo TACO,Dist. ao centroide,Silhueta
+1,"Cebola, crua",Verduras/hortaliças,0.5521641804759911,0.5527775814478307
+1,"Cajá-Manga, cru",Frutas,0.6038921779471945,0.563854453134028
+1,"Abóbora, cabotian, cozida",Verduras/hortaliças,0.6930612169268858,0.5365148807262924
+1,"Batata, doce, cozida",Verduras/hortaliças,0.6994597876576679,0.5513661589190862
+1,"Batata, baroa, cozida",Verduras/hortaliças,0.7009645096843119,0.5290478000137387
+2,"Porco, pernil, cru",Carnes,0.5412570523812487,0.5032753028505417
+2,"Frango, sobrecoxa, sem pele, assada",Carnes,0.6787545559348399,0.5388085107799616
+2,"Frango, caipira, inteiro, com pele, cozido",Carnes,0.741938231582341,0.49924752356056795
+2,"Frango, sobrecoxa, com pele, assada",Carnes,0.7472915919720192,0.5356764507905387
+2,"Porco, costela, crua",Carnes,0.7544267361266465,0.4956512372089178
+3,"Baião de dois, arroz e feijão-de-corda",Preparados,1.1587001529936096,0.16861708294316718
+3,"Empada de frango, pré-cozida, assada",Carnes,1.3310743466287216,0.3265541761100613
+3,"Pão, trigo, francês",Cereais,1.36459098746924,0.28882902680084743
+3,Yakisoba,Preparados,1.4127531494044163,0.2310821828429388
+3,"Coxinha de frango, frita",Carnes,1.4656477500643024,0.3369228416511642
+4,"Aveia, flocos, crua",Cereais,0.977249617695221,0.33827017803669895
+4,"Grão-de-bico, cru",Leguminosas,1.3337563111614386,0.42999156911349745
+4,"Farinha, de centeio, integral",Cereais,1.3683929304629192,0.3341917891475438
+4,"Chocolate, meio amargo",Açucarados,1.679036298954152,0.19348858259914226
+4,"Feijão, fradinho, cru",Leguminosas,1.8141164332449675,0.4295422495126529
+5,"Refrigerante, tipo limão",Bebidas,1.9450226208090644,0.34734215997988654
+5,"Chantilly, spray, com gordura vegetal",Industrializados,1.9971955170025641,0.3235752882351545
+5,"Refrigerante, tipo água tônica",Bebidas,2.0572563546172593,0.4045775142196447
+5,"Refrigerante, tipo laranja",Bebidas,2.113259427009679,0.19691672785963682
+5,"Refrigerante, tipo guaraná",Bebidas,2.1663124909128384,0.4134014037160127

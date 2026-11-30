@@ -1,0 +1,722 @@
+%%% ---  AULA APLICADA: ANÁLISE DE AGRUPAMENTOS NA TABELA TACO
+%%% Identidade visual derivada do template de TCC da Estatística/UFSCar
+%%% (TGB_Monografia_BeatrizVicentini): mesmos pacotes, mesma fonte (Computer Modern),
+%%% mesmo cabeçalho institucional em versalete, mesmos ambientes (defn, teo, explo, obs),
+%%% mesma configuração do hyperref (links azuis) e mesmo estilo bibliográfico (natbib.bst).
+%%% Compilar: latexmk -pdf main.tex   (ou: pdflatex -> bibtex -> pdflatex -> pdflatex)
+
+\documentclass[11pt,aspectratio=169]{beamer}
+
+% ---------------------------------------------------------------- pacotes (os do template)
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}                       % Computer Modern vetorial, como no template
+\usepackage[brazilian]{babel}
+\usepackage{amsmath, amsfonts, amssymb}
+\usepackage{mathrsfs}
+\usepackage{graphicx}
+\usepackage{booktabs,url}
+\usepackage{multirow}
+\usepackage{multicol}
+\usepackage{tikz}
+\usepackage[round]{natbib}
+\usepackage{adjustbox}                     % só para encolher tabelas largas
+\hypersetup{colorlinks, citecolor=blue, filecolor=red, linkcolor=blue, urlcolor=blue}
+
+\def\us{\char`\_}                          % (do template) underline no texto
+\graphicspath{{figuras/}}
+\DeclareGraphicsExtensions{.pdf,.png,.jpg}
+
+% ---------------------------------------------------------------- tema: sóbrio, serifado, azul do template
+\usetheme{default}
+\usefonttheme{serif}
+\definecolor{azul}{HTML}{257DE0}           % slot 1 da paleta das figuras
+\definecolor{azulescuro}{HTML}{1A4F8F}
+\definecolor{laranja}{HTML}{F47230}
+\definecolor{cinza}{HTML}{666666}
+\definecolor{fundobloco}{HTML}{F2F6FC}
+\definecolor{fundoexemplo}{HTML}{FEF3EC}
+
+\setbeamercolor{structure}{fg=azulescuro}
+\setbeamercolor{frametitle}{fg=azulescuro}
+\setbeamercolor{title}{fg=black}
+\setbeamercolor{block title}{fg=white,bg=azulescuro}
+\setbeamercolor{block body}{fg=black,bg=fundobloco}
+\setbeamercolor{block title example}{fg=white,bg=laranja}
+\setbeamercolor{block body example}{fg=black,bg=fundoexemplo}
+\setbeamercolor{block title alerted}{fg=white,bg=azul}
+\setbeamercolor{block body alerted}{fg=black,bg=fundobloco}
+\setbeamercolor{alerted text}{fg=laranja}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{enumerate items}[default]
+\setbeamerfont{frametitle}{series=\bfseries,size=\large}
+\setbeamerfont{block title}{series=\bfseries,size=\small}
+\setbeamerfont{footline}{size=\tiny}
+\setbeamertemplate{frametitle}{%
+  \vspace*{0.35em}\insertframetitle\par\vspace*{-0.25em}%
+  {\color{azul}\rule{\linewidth}{0.6pt}}}
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox to \paperwidth{%
+    \hspace*{0.6em}{\color{cinza}\textsc{Universidade Federal de São Carlos --- Departamento de Estatística}}%
+    \hfill{\color{cinza}\insertsectionhead\hspace*{1.2em}\insertframenumber/\inserttotalframenumber}\hspace*{0.6em}}%
+  \vspace*{0.45em}}
+
+% ---------------------------------------------------------------- ambientes (mesmos nomes do template)
+\setbeamertemplate{theorems}[numbered]
+\newtheorem{teo}{Teorema}
+\newtheorem{defn}{Definição}
+\newtheorem{explo}{Exemplo}
+\newtheorem{obs}{Observação}
+\newtheorem{propdd}{Proposição}
+
+% ---------------------------------------------------------------- atalhos
+\newcommand{\capref}[1]{{\color{cinza}\footnotesize[Cap.~9, #1]}}
+\newcommand{\fonte}[1]{{\color{cinza}\tiny Fonte: \texttt{#1}}}
+\newcommand{\tabela}[2][\linewidth]{\adjustbox{max width=#1, max totalheight=0.62\textheight}{\footnotesize\input{tabelas/#2}}}
+\newcommand{\tabelah}[3]{\adjustbox{max width=#1, max totalheight=#2}{\footnotesize\input{tabelas/#3}}}  % largura, altura, arquivo
+\newcommand{\decisao}[1]{\begin{alertblock}{Decisão}#1\end{alertblock}}
+\newcommand{\SQ}[1]{\mathrm{SQ#1}}
+
+\newcommand*{\nomemes}{\ifcase\month\or Janeiro\or Fevereiro\or Mar\c{c}o\or
+                       Abril\or Maio\or Junho\or Julho\or Agosto\or Setembro\or
+                       Outubro\or Novembro\or Dezembro \fi}
+\newcommand{\autor}{Nome do(a) autor(a)}   % <-- preencha
+
+\title{Análise de Agrupamentos na Tabela TACO}
+\subtitle{Uma aula aplicada do Capítulo 9}
+\author{\autor}
+\date{São Carlos, \nomemes\ de \the\year}
+
+% ================================================================= documento
+\begin{document}
+
+% ---------------------------------------------------------------- capa (replica a capa_tg do template)
+\begin{frame}[plain]
+  \begin{center}
+    {\large \bf \sc Universidade Federal de São Carlos \\
+    Centro de Ciências Exatas e de Tecnologia \\
+    Departamento de Estatística}\\[2.2em]
+    {\Large\bf Análise de Agrupamentos na Tabela TACO}\\[0.4em]
+    {\large Os grupos nutricionais coincidem com a classificação oficial?}\\[2.0em]
+    {\large\bf \autor}\\[0.4em]
+    {\color{cinza}Aula aplicada --- Estatística Multivariada, Capítulo 9}\\[2.2em]
+    {\bf São Carlos\\ \nomemes\ de \the\year}
+  \end{center}
+\end{frame}
+
+\begin{frame}{Roteiro da aula}
+  Cada conceito do Capítulo 9 é seguido da sua aplicação à TACO.
+  \vspace{0.6em}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{enumerate}
+        \item O problema e os dados
+        \item Quais variáveis? Redundância
+        \item Em que escala? Padronização e $\log(1+x)$
+        \item Agrupamento hierárquico: ligações
+      \end{enumerate}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{enumerate}\setcounter{enumi}{4}
+        \item Quantos grupos? Escolha de $K$
+        \item K-médias e perfil dos grupos
+        \item Validação externa: TACO $\times$ clusters
+        \item Lições e conclusões
+      \end{enumerate}
+    \end{column}
+  \end{columns}
+  \vspace{1em}
+  \begin{block}{Reprodutibilidade}
+    \small Todo número e figura desta aula sai de \texttt{python src/run\us all.py} (semente fixa).
+    As tabelas são lidas por \texttt{\textbackslash input}, sem transcrição manual.
+  \end{block}
+\end{frame}
+
+% ================================================================= 1. PROBLEMA
+\section{Problema}
+
+\begin{frame}{O problema: composição nutricional $\times$ classificação}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \textbf{Dados} \citep{taco2011}
+      \begin{itemize}\small
+        \item 573 alimentos (de 597), valores por 100\,g de parte comestível
+        \item 15 variáveis: umidade, energia, 5 macro (P, L, colesterol, carboidrato, fibra), cinzas e 7 minerais
+        \item Coluna \texttt{Grupo}: \textbf{15 grupos} oficiais, de 5 (Miscelâneas) a 114 alimentos (Carnes)
+        \item Traço e ``não aplicável'' codificados como 0; sem valores ausentes
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \begin{exampleblock}{Pergunta de pesquisa}
+        Se agruparmos os alimentos \textbf{só pela composição}, sem olhar o rótulo,
+        os grupos encontrados reproduzem os grupos da TACO?
+      \end{exampleblock}
+      \vspace{0.3em}
+      \small Exemplo: o arroz cozido se parece mais com a aveia (ambos ``Cereais'') ou com a batata cozida?
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Conceito: o que é um agrupamento}
+  \begin{defn}[Agrupamento \cite{coscrato2026}, Def.~9.1]
+    Um agrupamento de $\mathbf{x}_1,\dots,\mathbf{x}_n$ em $K$ grupos é uma partição em
+    $K$ conjuntos não vazios e disjuntos $C_1,\dots,C_K$.
+  \end{defn}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Cap.~9}\small
+        \begin{itemize}
+          \item Técnica \textbf{exploratória}, sem rótulo
+          \item Não dá para testar todas as partições: com 50 observações e 4 grupos já são mais de $5\times10^{28}$
+          \item Algoritmos buscam \emph{boas} partições
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Na TACO}\small
+        \begin{itemize}
+          \item $n=573$ alimentos, cada um em exatamente um grupo
+          \item A coluna \texttt{Grupo} \textbf{não entra} no agrupamento
+          \item Ela volta só no fim, como \emph{validação externa}
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ================================================================= 2. VARIÁVEIS
+\section{Variáveis}
+
+\begin{frame}{Conceito: a distância só ``enxerga'' as variáveis que entram nela}
+  \[
+    d(\mathbf{x}_i,\mathbf{x}_j)=\sqrt{\sum_{l=1}^{p}(x_{il}-x_{jl})^2}
+  \]
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Consequência}\small
+        Duas variáveis que medem a mesma coisa contam \textbf{duas vezes} na soma.
+        A redundância vira peso implícito.
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Na TACO há três redundâncias \emph{por construção}}\small
+        \begin{enumerate}
+          \item \textbf{Energia} $\approx$ fatores de Atwater: $4P+9L+4C$
+          \item \textbf{Fechamento}: $U+P+L+C+\text{Cinzas}=100$\,g (o carboidrato é calculado ``por diferença'')
+          \item \textbf{Cinzas} $\approx$ Sódio (sal)
+        \end{enumerate}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Na TACO: as redundâncias medidas}
+  \begin{columns}[T]
+    \begin{column}{0.47\textwidth}
+      \centering\tabelah{\linewidth}{0.30\textheight}{sl_redundancias}\\[0.3em]
+      \fonte{tab\us redundancias}
+      \vspace{0.5em}
+      \begin{itemize}\footnotesize
+        \item Os coeficientes da regressão (4,3; 8,8; 3,9 kcal/g) reproduzem os fatores de Atwater (4; 9; 4)
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.50\textwidth}
+      \centering\tabelah{\linewidth}{0.36\textheight}{sl_vif}\\[0.2em]
+      \fonte{tab\us vif} --- VIF$_j=[\mathbf{R}^{-1}]_{jj}$
+      \begin{itemize}\footnotesize
+        \item Sem Energia e Cinzas, a Umidade ainda tem VIF de 1.179: $U\approx 100-P-L-C$
+        \item Só sem a Umidade o VIF máximo cai para \textbf{5,5}
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \decisao{\small \textbf{12 variáveis ativas} (P, L, Colest., Carb., Fibra, Ca, Mg, P, Fe, Na, K, Zn).
+    Energia, Cinzas e Umidade viram \textbf{suplementares}: descrevem os grupos, mas não entram na distância \capref{§9.5}.}
+\end{frame}
+
+\begin{frame}{Zeros estruturais e blocos correlacionados}
+  \begin{columns}[c]
+    \begin{column}{0.50\textwidth}
+      \centering\includegraphics[height=0.72\textheight]{fig_correlacao}
+    \end{column}
+    \begin{column}{0.47\textwidth}\small
+      \begin{itemize}
+        \item \textbf{Colesterol}: 58\% de zeros. \textbf{Fibra}: 38\%
+        \item Não são falhas de medida: colesterol $=0$ indica \emph{origem vegetal} e fibra $=0$ indica \emph{origem animal ou produto refinado}
+        \item Ficam no modelo: são as variáveis que mais separam animal de vegetal
+        \item Blocos visíveis: \{Prot., P, Zn\} (animal) e \{Mg, K, Fibra\} (vegetal integral)
+      \end{itemize}
+      \fonte{tab\us descritivas; fig\us correlacao}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ================================================================= 3. ESCALA
+\section{Escala}
+
+\begin{frame}{Conceito: padronizar, mas como?}
+  \begin{columns}[T]
+    \begin{column}{0.40\textwidth}
+      \begin{block}{Cap.~9 (Fig.~9.7)}\small
+        Variáveis quantitativas em \textbf{unidades diferentes} $\Rightarrow$ distância euclidiana
+        \textbf{após padronização}.
+        \vspace{0.3em}
+
+        Sem padronizar, o sódio (até 22.300\,mg) dominaria qualquer distância.
+      \end{block}
+      \begin{exampleblock}{Na TACO}\small
+        Assimetria do Ferro: 12,8 $\to$ 1,8 com $\log(1+x)$; do Sódio: 12,5 $\to$ 0,2.
+        \fonte{tab\us descritivas}
+      \end{exampleblock}
+    \end{column}
+    \begin{column}{0.58\textwidth}
+      \centering\includegraphics[width=\linewidth]{fig_distribuicoes}\\[0.3em]
+      \footnotesize Cinza: escala original (massa em zero e cauda longa). Azul: $\log(1+x)$, em que dobrar o teor conta igual em qualquer nível
+      e os zeros continuam sendo zeros.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Na TACO: sem $\log$, seis alimentos dominam a SQT}
+  \begin{columns}[c]
+    \begin{column}{0.47\textwidth}
+      \centering\includegraphics[width=\linewidth]{fig_escala_outliers}
+    \end{column}
+    \begin{column}{0.51\textwidth}
+      \centering\tabelah{\linewidth}{0.30\textheight}{sl_escala}\\[0.2em]
+      \fonte{tab\us escala\us comparacao; tab\us outliers}
+      \begin{itemize}\footnotesize
+        \item Com Z puro, \textbf{1\% dos alimentos} concentra \textbf{23\% da SQT}: coentro desidratado (Fe, $z=18$), caldos em tablete (Na), gema (colesterol)
+        \item Ward com Z puro em $K=8$: \textbf{grupo unitário}
+        \item Com $\log+Z$: 5,6\% da SQT e menor grupo com 24 alimentos
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Armadilha: a silhueta preferiria o Z puro}
+  \begin{columns}[c]
+    \begin{column}{0.58\textwidth}
+      \centering\includegraphics[width=\linewidth]{fig_escala_boxplot}
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      \begin{obs}\small
+        Em $K=8$, a silhueta é \textbf{0,38 sem $\log$} e \textbf{0,23 com $\log$}.
+        Ela premia isolar pontos muito distantes ($b(i)\gg a(i)$) ao lado de um grupo gigante.
+      \end{obs}
+      \small O livro recomenda ler a silhueta junto do dendrograma e da interpretação \capref{§9.5}.
+      \decisao{\small $\log(1+x)$ seguido de Z-score, com distância euclidiana.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ================================================================= 4. HIERÁRQUICO
+\section{Hierárquico}
+
+\begin{frame}{Conceito: somas de quadrados e o método de Ward}
+  \begin{teo}[Decomposição, Teorema~9.1]
+    $\displaystyle \underbrace{\sum_{i}(\mathbf{x}_i-\bar{\mathbf{x}})^\top(\mathbf{x}_i-\bar{\mathbf{x}})}_{\SQ{T}}
+    =\underbrace{\sum_k\sum_{i\in C_k}(\mathbf{x}_i-\bar{\mathbf{x}}_k)^\top(\mathbf{x}_i-\bar{\mathbf{x}}_k)}_{\SQ{I}}
+    +\underbrace{\sum_k n_k(\bar{\mathbf{x}}_k-\bar{\mathbf{x}})^\top(\bar{\mathbf{x}}_k-\bar{\mathbf{x}})}_{\SQ{E}}$,
+    \quad $R^2=\SQ{E}/\SQ{T}$.
+  \end{teo}
+  \begin{propdd}[Custo de fusão de Ward, Prop.~9.1]
+    $\Delta(C_i,C_j)=\dfrac{n_in_j}{n_i+n_j}\,(\bar{\mathbf{x}}_i-\bar{\mathbf{x}}_j)^\top(\bar{\mathbf{x}}_i-\bar{\mathbf{x}}_j)$
+  \end{propdd}
+  \begin{exampleblock}{Conferência nos dados da TACO}\small
+    $\SQ{T}=6.864=(n-1)\,p=572\times12$, como esperado com 12 variáveis padronizadas. A soma dos 572 aumentos $\Delta$ de Ward
+    dá \textbf{6.864,0}, e o último $\Delta$ (2.082,6) é igual à SQE da partição em $K=2$.
+    \fonte{Z\us ward.npy; tab\us alturas\us ward}
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Conceito: métodos de ligação}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \begin{block}{Distância entre grupos \capref{§9.2.1}}\small
+        \vspace{-0.6em}
+        \begin{align*}
+          d_{\text{simples}} &= \min_{x\in C_i,y\in C_j} d(x,y)\\
+          d_{\text{completa}} &= \max_{x\in C_i,y\in C_j} d(x,y)\\
+          d_{\text{média}} &= \tfrac{1}{n_in_j}\textstyle\sum\sum d(x,y)\\
+          \text{Ward} &: \text{fundir o par de menor } \Delta
+        \end{align*}
+      \end{block}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{block}{O que cada uma supõe \capref{§9.2.3}}\small
+        \begin{itemize}
+          \item \textbf{Simples}: não supõe forma, mas \emph{encadeia}
+          \item \textbf{Completa} e \textbf{Ward}: grupos compactos
+          \item Ward ainda favorece tamanhos parecidos
+        \end{itemize}
+      \end{block}
+      \begin{block}{Complemento (fora do Cap.~9)}\small
+        \textbf{Correlação cofenética} \citep{sokal1962}: $\mathrm{corr}(d_{ij},\,h_{ij})$, em que $h_{ij}$ é a altura da junção que une $i$ e $j$.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Na TACO: a ligação muda tudo}
+  \begin{columns}[c]
+    \begin{column}{0.55\textwidth}
+      \centering\includegraphics[width=\linewidth]{fig_dendrogramas_ligacoes}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \centering\tabelah{\linewidth}{0.30\textheight}{sl_ligacoes}\\[0.1em]
+      \fonte{tab\us ligacoes} --- corte em $K=5$
+      \begin{itemize}\footnotesize
+        \item \textbf{Simples}: escada de encadeamento, com 99\% dos alimentos num grupo
+        \item \textbf{Média}: 90\% num grupo
+        \item \textbf{Ward}: grupos de 222, 171, 107, 45 e 28 alimentos
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{O paradoxo da correlação cofenética}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Na TACO}\small
+        \begin{tabular}{lrr}
+          \toprule
+          Ligação & Cofenética & Maior grupo\\
+          \midrule
+          Média & \textbf{0,82} & 90\% \\
+          Completa & 0,76 & 50\% \\
+          Simples & 0,66 & 99\% \\
+          Ward & 0,60 & \textbf{39\%}\\
+          \bottomrule
+        \end{tabular}\\[0.2em]
+        \fonte{tab\us ligacoes}
+      \end{exampleblock}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{obs}\small
+        A cofenética mede se o dendrograma \textbf{preserva as distâncias} entre pares.
+        Ela não mede se o corte gera uma \textbf{boa partição}.
+      \end{obs}
+      \small
+      \begin{itemize}
+        \item As alturas de Ward são aumentos de SQI, não distâncias, por isso a cofenética fica baixa
+        \item Ward minimiza a SQI a cada passo, que é o critério que interessa para uma partição
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \decisao{\small \textbf{Método de Ward}: é a única ligação que produz grupos equilibrados (ARI de 0,67, 0,15 e 0,01 em relação às outras).}
+\end{frame}
+
+% ================================================================= 5. ESCOLHA DE K
+\section{\texorpdfstring{Escolha de $K$}{Escolha de K}}
+
+\begin{frame}{Conceito: critérios para $K$ \capref{§9.5}}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \begin{defn}[Silhueta, Def.~9.2]\small
+        $a(i)$: distância média de $i$ ao próprio grupo;
+        $b(i)$: menor distância média de $i$ a outro grupo.
+        \[ s(i)=\frac{b(i)-a(i)}{\max\{a(i),b(i)\}}\in[-1,1] \]
+        Média $<0{,}25$: sem estrutura; $0{,}25$--$0{,}50$: estrutura fraca \citep{kaufman1990}.
+      \end{defn}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \begin{block}{Outros critérios}\small
+        \begin{itemize}
+          \item Cotovelo de $R^2$ contra $K$
+          \item Saltos nas alturas do dendrograma
+          \item $\mathrm{CH}(K)=\dfrac{\SQ{E}/(K-1)}{\SQ{I}/(n-K)}$
+          \item BIC da mistura gaussiana \capref{§9.4}
+          \item Estabilidade por subamostragem \capref{§9.9.5}
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{0.3em}
+  \small Não existe um $K$ ``certo''. A escolha vem do conhecimento do problema e da interpretabilidade dos grupos.
+\end{frame}
+
+\begin{frame}{Na TACO: quatro critérios lado a lado}
+  \begin{columns}[c]
+    \begin{column}{0.56\textwidth}
+      \centering\includegraphics[width=\linewidth]{fig_criterios_k}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \begin{itemize}\footnotesize
+        \item[(a)] $R^2$: ganhos de 14,5 / 8,3 / 5,2 / 3,1\,p.p., com cotovelo entre 4 e 6
+        \item[(b)] Silhueta sempre entre 0,21 e 0,35: os alimentos formam um \textbf{contínuo} com regiões mais densas
+        \item[(c)] CH decrescente desde $K=2$, como o livro antecipa
+        \item[(d)] Saltos de Ward: o maior em $K=2$ e o segundo em \textbf{$K=5$} (9,8)
+      \end{itemize}
+      \fonte{tab\us criterios\us k; tab\us alturas\us ward}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Na TACO: BIC e estabilidade confirmam $K=5$}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \centering\includegraphics[width=\linewidth]{fig_bic}\\
+      \footnotesize Na covariância livre, o \textbf{mínimo está em $K=5$} (7.159, contra 7.231 em $K=6$).
+      As outras estruturas continuam caindo: o BIC empilha componentes para imitar a assimetria \capref{§9.4}.
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \centering\includegraphics[width=\linewidth]{fig_estabilidade}\\
+      \footnotesize 200 subamostras com 80\% dos alimentos: ARI $\geq 0{,}87$ até $K=5$, depois cai para 0,83 e 0,78,
+      com P5 de 0,60.
+    \end{column}
+  \end{columns}
+  \fonte{tab\us bic; tab\us criterios\us k}
+\end{frame}
+
+\begin{frame}{Decisão: $K=5$}
+  \centering\tabelah{0.78\linewidth}{0.50\textheight}{sl_criterios}\\[0.2em]
+  \fonte{tab\us criterios\us k (k-médias partindo de Ward; estabilidade em 200 subamostras)}
+  \vspace{0.3em}
+  \decisao{\small $K=5$ é onde os critérios convergem: segundo maior salto, mínimo do BIC (cov.\ livre), último $K$ com estabilidade $\geq0{,}87$,
+    silhueta de 0,33 e fim dos ganhos grandes de $R^2$. $K=2$ só separa ``pobres em nutrientes'' de ``densos'', e $K=9$ fica como refinamento.}
+\end{frame}
+
+% ================================================================= 6. K-MÉDIAS E PERFIS
+\section{Perfis}
+
+\begin{frame}{Conceito: k-médias partindo de Ward \capref{§9.3}}
+  \begin{columns}[T]
+    \begin{column}{0.46\textwidth}
+      \begin{block}{Cap.~9}\small
+        \begin{itemize}
+          \item O k-médias minimiza a SQI, mas para num \textbf{mínimo local}
+          \item Sugestão do livro: o dendrograma escolhe $K$ e os centroides de Ward são a partida
+          \item O k-médias então corrige fusões precoces
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.50\textwidth}
+      \centering\tabelah{\linewidth}{0.45\textheight}{sl_modelo_final}\\[0.2em]
+      \fonte{tab\us modelo\us final}
+    \end{column}
+  \end{columns}
+  \begin{exampleblock}{Na TACO}\small
+    O k-médias moveu 58 alimentos e elevou o $R^2$ de 58,6\% para \textbf{61,1\%}. Com 100 partidas aleatórias, o k-médias++ chega a uma SQI só 0,09\% menor (ARI de 0,93):
+    a partida de Ward praticamente atinge o melhor mínimo encontrado.
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{O dendrograma de Ward com o corte em $K=5$}
+  \centering\includegraphics[width=0.97\linewidth]{fig_dendrograma_ward}\\[0.2em]
+  \begin{itemize}\footnotesize
+    \item A primeira divisão separa \{vegetais/amiláceos, gorduras/açúcares\}, pobres em proteína e minerais, de \{animal, preparações, grãos secos\}
+    \item As folhas de outra cor dentro de um ramo são os alimentos que o k-médias realocou
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Perfil padronizado: a ``assinatura'' de cada grupo}
+  \centering\includegraphics[width=0.98\linewidth]{fig_perfil_heatmap}\\[0.2em]
+  \footnotesize Médias em $\log(1+x)$ padronizado, com laranja acima e azul abaixo da média geral. À direita, as variáveis suplementares.
+\end{frame}
+
+\begin{frame}{Os cinco grupos, na escala original (medianas por 100\,g)}
+  \centering\tabelah{0.98\linewidth}{0.40\textheight}{sl_perfil_mediana}\\[0.1em]
+  \fonte{tab\us perfil\us mediana --- Umid.\ e Energia são suplementares}
+  \vspace{0.3em}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}\footnotesize
+      \textbf{1. Vegetais e amiláceos}: sem sal (Na 2\,mg), sem gordura nem colesterol; 82\% frutas e verduras\\
+      \textbf{2. Proteína animal}: P 21\,g, colesterol 84\,mg, carboidrato 0\\
+      \textbf{3. Preparações e panificados}: Na 272\,mg, carboidrato 32\,g
+    \end{column}
+    \begin{column}{0.49\textwidth}\footnotesize
+      \textbf{4. Grãos secos e sementes}: umidade 10\,g; fibra, Mg e Fe no topo\\
+      \textbf{5. Gorduras, açúcares e bebidas}: proteína e minerais $\approx 0$ (``calorias vazias'')
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Quem está no centro de cada grupo e quem está na fronteira}
+  \begin{columns}[c]
+    \begin{column}{0.60\textwidth}
+      \centering\tabelah{\linewidth}{0.70\textheight}{sl_representantes}\\[0.1em]
+      \fonte{tab\us representantes (menor distância ao centroide)}
+    \end{column}
+    \begin{column}{0.38\textwidth}
+      \centering\includegraphics[height=0.60\textheight]{fig_silhueta}\\
+      \footnotesize Os grupos 1 e 2 não têm nenhum $s(i)<0$. Os grupos 3 e 4 concentram 31 dos 34 negativos: são \textbf{zonas de transição}.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Mapa de conjunto: projeção nos dois primeiros CPs}
+  \begin{columns}[c]
+    \begin{column}{0.56\textwidth}
+      \centering\includegraphics[height=0.80\textheight]{fig_acp}
+    \end{column}
+    \begin{column}{0.42\textwidth}\small
+      \begin{itemize}
+        \item \textbf{CP1} (42\%): densidade de nutrientes (P, Zn, Prot., Mg, K)
+        \item \textbf{CP2} (25\%): vegetal (Fibra, Carb.) $\times$ animal (Colest., Lip., Na)
+        \item O grupo 3 fica no \textbf{centro}: preparações misturam ingredientes de vários grupos
+        \item Não há vazios entre as nuvens: os grupos são \textbf{fatias de um contínuo}, como no exemplo USArrests \capref{Ex.~9.6}
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ================================================================= 7. VALIDAÇÃO EXTERNA
+\section{TACO}
+
+\begin{frame}{Conceito: comparar duas partições}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \begin{block}{Índice Rand ajustado (ARI) \capref{§9.5}}\small
+        Fração de \textbf{pares} que as duas partições mantêm juntos ou separados, descontado o acaso.
+        Vale 1 para partições idênticas e $\approx 0$ para concordância casual \citep{hubert1985}.
+      \end{block}
+      \begin{block}{Complementos}\small
+        \textbf{NMI}: informação mútua normalizada. \textbf{Pureza}: fração do grupo TACO dominante em cada cluster.
+      \end{block}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \begin{exampleblock}{Na TACO}\small
+        \centering\tabelah{\linewidth}{0.22\textheight}{sl_permutacao}\\[0.2em]
+        \raggedright Embaralhando os rótulos da TACO 2.000 vezes, o ARI nunca passa de 0,016.
+        \fonte{tab\us permutacao}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+  \vspace{0.2em}
+  \centering\tabelah{0.80\linewidth}{0.20\textheight}{sl_concordancia}\\
+  \fonte{tab\us concordancia}
+\end{frame}
+
+\begin{frame}{Na TACO: tabela de contingência}
+  \begin{columns}[c]
+    \begin{column}{0.52\textwidth}
+      \centering\includegraphics[height=0.82\textheight]{fig_contingencia}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{itemize}\small
+        \item \textbf{Bloco diagonal} no alto: frutas e verduras $\to$ 1; carnes, pescados e ovos $\to$ 2; gorduras $\to$ 5
+        \item \textbf{Linhas espalhadas}: Cereais, Leite, Preparados e Açucarados, em 4 ou 5 clusters
+        \item Completude 0,64 $>$ homogeneidade 0,39: os grupos TACO ficam inteiros num cluster, mas cada cluster mistura vários grupos
+      \end{itemize}
+      \fonte{tab\us contingencia; tab\us permutacao}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Onde coincide: as macrofamílias de origem}
+  \centering\tabelah{0.88\linewidth}{0.60\textheight}{sl_taco_por_grupo}\\[0.1em]
+  \fonte{tab\us taco\us por\us grupo}
+  \vspace{0.2em}
+  \begin{itemize}\footnotesize
+    \item \textbf{Coincide}: Frutas 97\%, Pescados 98\%, Carnes 95\% e Gorduras 100\% num único cluster
+    \item Mas a composição \textbf{não} separa fruta de verdura, nem carne de peixe
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Onde diverge e por quê: três mecanismos}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \centering\tabelah{\linewidth}{0.70\textheight}{sl_divergentes}\\[0.1em]
+      \fonte{tab\us divergentes}
+    \end{column}
+    \begin{column}{0.48\textwidth}\footnotesize
+      \begin{enumerate}
+        \item \textbf{Refino}: arroz branco e farinha de trigo $\to$ 1; aveia e arroz integral $\to$ 4; amido de milho e açúcar refinado $\to$ 5
+        \item \textbf{Água do preparo}: 7 de 8 feijões e lentilhas cozidos $\to$ 1; 10 grãos crus $\to$ 4. Leite em pó $\to$ 2 ou 4; iogurte $\to$ 3
+        \item \textbf{Mistura de ingredientes}: a preparação herda o ingrediente dominante (salada $\to$ 1, bife a cavalo $\to$ 2, coxinha e pão de queijo $\to$ 3)
+      \end{enumerate}
+      \vspace{0.2em}
+      \begin{exampleblock}{Leitura}
+        A TACO classifica \textbf{o que o alimento é}. O agrupamento classifica \textbf{do que ele é feito, por 100\,g}.
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Refinar $K$ não aproxima a TACO}
+  \begin{columns}[c]
+    \begin{column}{0.55\textwidth}
+      \centering\includegraphics[width=\linewidth]{fig_ari_por_k}
+    \end{column}
+    \begin{column}{0.43\textwidth}\small
+      \begin{itemize}
+        \item O ARI atinge o máximo em $K=7$ (\textbf{0,42}) e cai para \textbf{0,34 em $K=15$}, o mesmo número de grupos da TACO
+        \item O NMI sobe devagar porque partições finas sempre ganham informação
+        \item $K=9$ separa carnes vermelhas de brancas e laticínios, mas continua cortando pelo refino e pela água
+      \end{itemize}
+      \fonte{tab\us ari\us por\us k}
+      \vspace{0.2em}
+      \begin{alertblock}{Conclusão}
+        A divergência é \textbf{estrutural}, não falta de resolução.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Sensibilidade: a conclusão depende das decisões?}
+  \begin{columns}[c]
+    \begin{column}{0.58\textwidth}
+      \centering\tabelah{\linewidth}{0.62\textheight}{sl_sensibilidade}\\[0.1em]
+      \fonte{tab\us sensibilidade --- cada linha muda uma decisão}
+    \end{column}
+    \begin{column}{0.40\textwidth}\small
+      \begin{itemize}
+        \item Trocar o método ou recolocar a Umidade quase não muda a partição (ARI entre 0,59 e 0,93)
+        \item O ARI com a TACO fica entre \textbf{0,36 e 0,39} em todas as alternativas razoáveis
+        \item O que mais pesa é a escala: sem $\log$, o ARI com a TACO cai para 0,20 e o menor grupo tem 3 alimentos
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ================================================================= 8. CONCLUSÕES
+\section{Conclusões}
+
+\begin{frame}{Conclusões}
+  \begin{enumerate}\small
+    \item \textbf{Variáveis}: Energia ($R^2=0{,}997$), o fechamento em 100\,g e Cinzas$\approx$Na são redundâncias por construção. Com 12 variáveis ativas, o VIF máximo cai de 3.253 para 5,5
+    \item \textbf{Escala}: $\log(1+x)+Z$ é necessário. Sem ele, 1\% dos alimentos concentra 23\% da SQT e surgem grupos unitários
+    \item \textbf{Método}: Ward é a única ligação com grupos equilibrados, apesar da menor cofenética (0,60). Refinado pelo k-médias, $R^2=61{,}1\%$
+    \item \textbf{$K=5$}: convergência de salto, BIC, estabilidade e cotovelo. Silhueta de 0,33 indica \emph{fatias de um contínuo}
+    \item \textbf{TACO}: concordância \textbf{parcial} (ARI 0,39; NMI 0,49; $p<0{,}001$). Alta nas macrofamílias de origem e baixa onde atuam o refino, a água do preparo e a mistura de ingredientes
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Lições metodológicas para levar}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Antes de agrupar}\small
+        \begin{itemize}
+          \item Procure redundâncias \emph{por construção} (somas, fórmulas), não só correlações
+          \item Zeros podem ser \emph{informação} (estruturais), não falta de dado
+          \item Meça quanto da SQT está em poucos pontos
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Ao escolher e validar}\small
+        \begin{itemize}
+          \item Cofenética alta $\neq$ boa partição
+          \item Silhueta alta pode ser só outliers isolados
+          \item Escolha $K$ por \emph{convergência} de critérios e por interpretabilidade
+          \item Rótulo externo: use ARI com teste de permutação e investigue as divergências
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{0.4em}
+  \begin{exampleblock}{Próximo passo}\small
+    Refazer em \textbf{matéria seca} (nutrientes por 100\,g sem água) para isolar o efeito do preparo. Testar k-medoides com Manhattan \capref{§9.9.2}.
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}[allowframebreaks]{Referências}
+  \small
+  \nocite{coscrato2026,taco2011,sokal1962,kaufman1990,hubert1985}
+  \bibliographystyle{natbib}
+  \bibliography{referencias}
+\end{frame}
+
+\end{document}

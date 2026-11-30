@@ -1,0 +1,25 @@
+# ambiente e lixo do sistema
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# material de terceiros (direitos autorais) — não redistribuir
+Métodos-Estatísticos-Multivariados.pdf
+TGB_Monografia_BeatrizVicentini.zip
+
+# cópia antiga do zip do Overleaf (substituída por apresentacao_overleaf.zip)
+Projeto_Mult2.zip
+
+# auxiliares de compilação LaTeX
+*.aux
+*.log
+*.nav
+*.out
+*.snm
+*.toc
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
