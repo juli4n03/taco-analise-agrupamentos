@@ -1,0 +1,721 @@
+%%% ---  AULA APLICADA: ANÁLISE DE AGRUPAMENTOS NA TABELA TACO
+%%% Versão para público geral: cada slide traz a ideia em palavras simples, "como ler" cada gráfico
+%%% e "o que isso mostra". A matemática do Cap. 9 está no apêndice, no fim.
+%%% Layout idêntico ao deck de referência (_Slides__Mineração_de_Dados.zip): tema Madrid + QUT.sty
+%%% (cabeçalho smoothbars, barra de título azul, rodapé em duas linhas, capa com logo UFSCar,
+%%% slide de Sumário, índice e slide divisor no início de cada seção).
+%%% QUT.sty é a cópia da referência com a chave que faltava no \AtBeginSection.
+%%% Compilar: latexmk -pdf main.tex   (ou: pdflatex -> bibtex -> pdflatex -> pdflatex)
+
+\documentclass[10pt,aspectratio=169]{beamer}
+
+\usetheme{Madrid}
+
+% ---------------------------------------------------------------- pacotes
+\usepackage[brazilian]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath, amsfonts, amssymb}
+\usepackage{mathrsfs}
+\usepackage{graphicx}
+\usepackage{booktabs,url}
+\usepackage{multirow}
+\usepackage{multicol}
+\usepackage{array}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[round]{natbib}
+\usepackage{adjustbox}                     % só para encolher tabelas largas
+
+% ---------------------------------------------------------------- cores (as da referência)
+\definecolor{ufscarblue}{HTML}{1F3A5F}
+\setbeamercolor{structure}{fg=ufscarblue}
+\setbeamercolor{palette primary}{bg=ufscarblue,fg=white}
+\setbeamercolor{palette secondary}{bg=ufscarblue!85,fg=white}
+\setbeamercolor{palette tertiary}{bg=ufscarblue!70,fg=white}
+\setbeamercolor{title}{bg=ufscarblue,fg=white}
+\setbeamercolor{frametitle}{bg=ufscarblue,fg=white}
+\setbeamertemplate{navigation symbols}{}
+
+% cores usadas nos diagramas e destaques do texto
+\definecolor{azulescuro}{HTML}{00407A}     % o azul "qut" do QUT.sty
+\definecolor{azul}{HTML}{257DE0}           % slot 1 da paleta das figuras
+\definecolor{laranja}{HTML}{F47230}
+\definecolor{cinza}{HTML}{666666}
+\definecolor{verde}{HTML}{008A17}
+\definecolor{fundobloco}{HTML}{E6ECF3}
+\definecolor{fundoexemplo}{HTML}{FEF3EC}
+
+\graphicspath{{figuras/}}
+\DeclareGraphicsExtensions{.pdf,.png,.jpg}
+
+% ---------------------------------------------------------------- capa (como na referência)
+\newcommand*{\nomemes}{\ifcase\month\or Janeiro\or Fevereiro\or Mar\c{c}o\or
+                       Abril\or Maio\or Junho\or Julho\or Agosto\or Setembro\or
+                       Outubro\or Novembro\or Dezembro \fi}
+\newcommand{\autor}{Juliano Cesar da Silva 770316 \\
+                    Guilherme Julio 791229 \\
+                    Wesley Lujan 791214 \\
+                    Victoria Petroni 791481}
+
+\title[Agrupamentos na Tabela Brasileira de Composição de Alimentos]{Análise de Agrupamentos na Tabela Brasileira de Composição de Alimentos}
+
+\author[Estatística Multivariada --- Análise de Agrupamentos]{\small{\autor}}
+\institute[UFSCar - Departamento de Estatística]{Universidade Federal de São Carlos Departamento de Estatística}
+\date{\nomemes\ de \the\year}
+\titlegraphic{\includegraphics[height=1.4cm]{logoUFSCar.png}}
+
+\usepackage{QUT}
+% blocos de destaque com as mesmas cores do bloco comum (o Madrid os deixaria vermelhos)
+\setbeamercolor{block title alerted}{use=block title,fg=white,bg=block title.bg}
+\setbeamercolor{block body alerted}{use=block body,fg=black,bg=block body.bg}
+
+% ---------------------------------------------------------------- ambientes
+\setbeamertemplate{theorems}[numbered]
+\newtheorem{teo}{Teorema}
+\newtheorem{defn}{Definição}
+\newtheorem{obs}{Observação}
+\newtheorem{propdd}{Proposição}
+
+% ---------------------------------------------------------------- atalhos
+\def\us{\char`\_}
+\newcommand{\capref}[1]{{\color{cinza}\footnotesize[Cap.~9, #1]}}
+\newcommand{\fonte}[1]{{\color{cinza}\tiny Fonte: \texttt{#1}}}
+\newcommand{\tabelah}[3]{\adjustbox{max width=#1, max totalheight=#2}{\footnotesize\input{tabelas/#3}}}  % largura, altura, arquivo
+\newcommand{\SQ}[1]{\mathrm{SQ#1}}
+% blocos didáticos: todos no estilo de bloco da referência
+\newcommand{\decisao}[1]{\begin{block}{Decisão}#1\end{block}}
+\newcommand{\simples}[1]{\begin{block}{Em palavras simples}\small #1\end{block}}
+\newcommand{\comoler}[1]{\begin{block}{Como ler}\footnotesize #1\end{block}}
+\newcommand{\recado}[1]{\begin{block}{O que isso mostra}\small #1\end{block}}
+\newcommand{\termo}[1]{\textbf{\color{azulescuro}#1}}
+% slide divisor de seção (igual ao da referência)
+\newcommand{\divisor}[1]{%
+  \begin{frame}{}
+    \begin{block}{}
+      \centering\LARGE
+      \vspace{0.2cm}\textbf{#1}\vspace{0.2cm}
+    \end{block}
+  \end{frame}}
+
+% ================================================================= documento
+\begin{document}
+
+% ---------------------------------------------------------------- capa e sumário (como na referência)
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Sumário}
+  \tableofcontents
+\end{frame}
+
+% ================================================================= 1. PROBLEMA
+\section[Contexto e Dados]{Contexto e Objetivo}
+
+%\divisor{Contexto e Objetivo}
+
+\begin{frame}{\textbf{Ta}bela Brasileira de \textbf{Co}mposição de Alimentos.}
+
+\begin{itemize}
+    \item \textbf{O que é:} um dicionário nutricional dos alimentos consumidos no Brasil, com o teor de cada nutriente por 100\,g da parte comestível.
+    \item \textbf{Quem fez:} NEPA/Unicamp, com apoio do governo federal. Usamos a 4ª edição (2011).
+    \item \textbf{Por que existe:} as tabelas estrangeiras (como a do USDA) não traziam alimentos típicos brasileiros, ou traziam valores diferentes. Variedade, solo, clima e preparo alteram a composição.
+    \item \textbf{Como foi feita:} análises de laboratório, com métodos padronizados, em amostras compradas no Brasil.
+    \item \textbf{Quem usa:} nutricionistas, pesquisas de consumo alimentar e políticas públicas, como a merenda escolar.
+\end{itemize}
+  
+\end{frame}
+
+\begin{frame}{Problema}
+
+A Tabela separa 573 alimentos em \textbf{15 grupos} pela \emph{origem}.
+
+\begin{table}
+  \centering
+  \scriptsize
+  \renewcommand{\arraystretch}{1.1}
+  \adjustbox{max width=\linewidth, max totalheight=0.78\textheight}{%
+  \begin{tabular}{rlrrl}
+    \toprule
+    \# & Grupo TACO & Alimentos & \% & Exemplos na base \\
+    \midrule
+     1 & Carnes e derivados                    & 114 & 19,9 & apresuntado, caldo de carne em tablete \\
+     2 & Verduras, hortaliças e derivados      &  99 & 17,3 & abóbora cabotiá crua e cozida \\
+     3 & Frutas e derivados                    &  95 & 16,6 & abacate, abacaxi, polpa congelada \\
+     4 & Cereais e derivados                   &  63 & 11,0 & arroz integral cru e cozido, arroz tipo 1 \\
+     5 & Pescados e frutos do mar              &  48 &  8,4 & abadejo cru, cozido e assado \\
+     6 & Leguminosas e derivados               &  30 &  5,2 & amendoim, ervilha em vagem \\
+     7 & Alimentos preparados                  &  29 &  5,1 & acarajé, arroz carreteiro, baião de dois \\
+     8 & Leite e derivados                     &  21 &  3,7 & iogurte natural, creme de leite, bebida láctea \\
+     9 & Produtos açucarados                   &  20 &  3,5 & açúcar cristal, açúcar mascavo, achocolatado \\
+    10 & Gorduras e óleos                      &  14 &  2,4 & azeite de oliva, azeite de dendê, manteiga \\
+    11 & Bebidas (alcoólicas e não alcoólicas) &  13 &  2,3 & café (infusão), caldo de cana, isotônico \\
+    12 & Nozes e sementes                      &  10 &  1,7 & castanha-do-brasil, castanha de caju, amêndoa \\
+    13 & Ovos e derivados                      &   7 &  1,2 & ovo de codorna, clara cozida, omelete \\
+    14 & Miscelâneas                           &   5 &  0,9 & café em pó, capuccino em pó, fermento \\
+    15 & Outros alimentos industrializados     &   5 &  0,9 & azeitona em conserva, chantilly spray \\
+    \midrule
+       & \textbf{Total}                        & \textbf{573} & \textbf{100,0} & \\
+    \bottomrule
+  \end{tabular}}
+  \caption{Os 15 grupos da TACO na base do projeto.}
+\end{table}
+        
+\end{frame}
+
+% ---------------------------------------------------------------- mapa visual
+\begin{frame}{Problema}
+
+Para fins pedagógicos, se ignorarmos esses rótulos e juntarmos os alimentos só pelo que eles \textbf{contêm} (proteína, gordura, sal, fibra\ldots), os grupos que aparecem são os mesmos?
+
+    \vspace{0.2cm} % Espaço sutil entre os blocos
+
+    \begin{exampleblock}{Receita}
+        \centering % Centraliza o fluxograma dentro do bloco
+        \resizebox{0.98\linewidth}{!}{% Garante que o TikZ caiba exatamente na largura do bloco
+            \begin{tikzpicture}[
+                caixa/.style={
+                    draw=azulescuro, 
+                    fill=fundobloco, 
+                    rounded corners=3pt, 
+                    text width=3.5cm,
+                    minimum height=1.5cm, 
+                    align=center, 
+                    font=\footnotesize
+                },
+                seta/.style={-{Stealth[length=2.2mm]}, thick, azulescuro},
+                node distance=0.45cm and 0.5cm
+            ]
+                \node[caixa] (a) {\textbf{1. Dados}\\Que informação temos de cada alimento?};
+                \node[caixa, right=of a] (b) {\textbf{2. Variáveis}\\Quais nutrientes usar para comparar?};
+                \node[caixa, right=of b] (c) {\textbf{3. Escala}\\Como comparar mg com g, e valores extremos?};
+                \node[caixa, below=of c] (d) {\textbf{4. Método}\\Como juntar os parecidos?};
+                \node[caixa, left=of d] (e) {\textbf{5. Quantos grupos}\\Onde parar de juntar?};
+                \node[caixa, left=of e, fill=fundoexemplo, draw=laranja] (f) {\textbf{6. Comparação}\\Os grupos batem com a TACO?};
+                
+                \draw[seta] (a) -- (b); 
+                \draw[seta] (b) -- (c); 
+                \draw[seta] (c) -- (d);
+                \draw[seta] (d) -- (e); 
+                \draw[seta] (e) -- (f);
+            \end{tikzpicture}
+        }
+    \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Dados}
+
+\textbf{Três linhas da tabela} (valores por 100\,g):
+
+\vspace{0.2em}
+{\centering
+\small % Deixa a tabela ligeiramente mais compacta para caber bem no slide
+\begin{tabular}{lrrrrr}
+  \toprule
+  Alimento & Proteína & Gordura & Carboidr. & Fibra & Água \\
+   & (g) & (g) & (g) & (g) & (g) \\
+  \midrule
+  Arroz tipo 1, cozido & 2,5 & 0,2 & 28,1 & 1,6 & 69,1 \\
+  Aveia em flocos, crua & 13,9 & 8,5 & 66,6 & 9,1 & 9,1 \\
+  Batata inglesa, cozida & 1,2 & 0,0 & 11,9 & 1,3 & 86,4 \\
+  \bottomrule
+\end{tabular}
+\par}
+
+\vspace{0.4em}
+
+\begin{itemize}
+  \item \textbf{573 alimentos} da TACO \citep{taco2011}; os outros 24 ficaram de fora por terem algum valor não medido
+  \item \textbf{15 nutrientes}: água, energia, proteína, gordura, colesterol, carboidrato, fibra, cinzas e 7 minerais
+  \item ``Traço'' ou ``não se aplica'' na TACO viram 0
+\end{itemize}
+
+\vspace{0.3em}
+
+{\small
+\textbf{A coluna escondida: Grupo.} Cada alimento pertence a um dos 15 grupos oficiais, com tamanhos bem diferentes --- de 5 alimentos (Miscelâneas: café em pó, shoyu, gelatina\ldots) a 114 (Carnes). Por exemplo, arroz e aveia são ``Cereais'', enquanto a batata é ``Verduras e hortaliças''.\par}
+
+\end{frame}
+
+
+\begin{frame}{O que é um agrupamento}
+
+Imagine uma despensa com 573 potes \textbf{sem rótulo}. Você só pode abrir e ver o que tem dentro. Agrupar é arrumar as prateleiras de modo que
+
+\begin{itemize}
+    \item potes \textbf{parecidos} fiquem na \textbf{mesma} prateleira;
+    \item potes \textbf{diferentes} fiquem em prateleiras \textbf{diferentes};
+    \item cada pote fique em exatamente uma prateleira.
+\end{itemize}
+
+\begin{exampleblock}{Por que precisamos de um método?}
+\begin{itemize}
+    \item Não dá para testar todas as arrumações possíveis: com só 50 potes e 4 prateleiras, já são mais de $5\times10^{28}$ maneiras.
+    \item Métodos de agrupamento encontram arrumações \emph{boas} sem testar todas.
+
+\end{itemize}
+
+\end{exampleblock}
+
+\begin{exampleblock}{E os rótulos?}
+\small Os grupos da TACO \textbf{não entram} na arrumação. No fim, comparamos as prateleiras com os rótulos para ver se coincidem.
+\end{exampleblock}
+\end{frame}
+
+% ================================================================= 2. VARIÁVEIS
+\section[Variáveis]{Quais nutrientes usar para comparar}
+
+\divisor{Variáveis}
+
+\begin{frame}{Como medir se dois alimentos são parecidos}
+
+\begin{exampleblock}{Pergunta}
+O \textbf{arroz cozido} se parece mais com a \textbf{aveia} (os dois são Cereais na tabela) ou com a \textbf{batata cozida} (que é Verduras)?
+\end{exampleblock}
+
+Pela composição, o arroz cozido parece mais com a batata do que com a aveia.
+Se isso for verdade, a análise vai colocar arroz e batata no mesmo cluster, \textbf{contra} a classificação oficial.
+
+\vspace{0.3cm}
+
+A \termo{distância} entre dois alimentos é calculada da seguinte forma:
+
+\vspace{0.3cm}
+
+\[
+  d(\mathbf{x}_i,\mathbf{x}_j)=\sqrt{\sum_{l=1}^{12}\left(x_{il}-x_{jl}\right)^2}
+\]
+\vspace{0.3cm}
+
+Quanto maior o número, mais diferentes eles são.
+
+\end{frame}
+
+\begin{frame}{Como medir se dois alimentos são parecidos}
+
+
+\begin{exampleblock}{Consequência}
+\begin{itemize}
+    \item Cada nutriente funciona como um \textbf{voto} sobre o quanto dois alimentos são diferentes.
+
+    \item Por isso, antes de agrupar, procuramos colunas repetidas \emph{disfarçadas}.
+
+    \item Se duas colunas medem \textbf{a mesma coisa}, essa coisa vota \textbf{duas vezes} e ganha peso extra sem ninguém ter decidido isso.
+
+\end{itemize}
+
+\end{exampleblock}
+
+\begin{exampleblock}{Três colunas que repetem informação}
+  \small
+  \begin{enumerate}
+    \item \textbf{Energia (kcal):} Cada grama de proteína dá cerca de 4\,kcal,
+      de gordura 9\,kcal e de carboidrato 4\,kcal (os \termo{fatores de Atwater}).\\
+      {\footnotesize Valores médios de quanta energia o corpo aproveita
+      de cada grama de nutriente.}
+    \item \textbf{Água:} Água + proteína + gordura + carboidrato + cinzas $=$ 100\,g.
+      Sabendo os outros quatro, a água está determinada.
+    \item \textbf{Cinzas:} Cinzas é o resíduo mineral que sobra ao queimar o alimento, e quem domina esse resíduo é o sal.
+  \end{enumerate}
+\end{exampleblock}
+\end{frame}
+
+\begin{frame}{Os zeros também contam uma história}
+
+\centering\includegraphics[height=0.9\textheight]{fig_correlacao}
+    
+\end{frame}
+
+\begin{frame}{Os zeros também contam uma história}
+
+\begin{itemize}
+    \item \textbf{A água dilui tudo}: Energia $\times$ Umidade $= -0{,}98$. Mais água deixa menos espaço nos 100\,g para proteína, gordura e carboidrato.
+    
+    \item \textbf{Bloco animal}: proteína, fósforo, zinco, ferro e colesterol sobem juntos ($0{,}73$ a $0{,}88$). São as carnes, os peixes e os ovos.
+    
+    \item \textbf{Animal contra vegetal}: colesterol é oposto a fibra ($-0{,}67$) e a carboidrato ($-0{,}62$), e esses dois andam juntos ($0{,}68$).
+    
+    \item \textbf{Cinzas segue os minerais} (fósforo $0{,}72$, sódio $0{,}65$, magnésio $0{,}61$): é o resíduo mineral, logo redundante.
+    
+    \item \textbf{Lógica própria}: o cálcio é fraco com quase tudo, e sódio $\times$ potássio $= 0{,}04$. O sódio vem do sal adicionado, o potássio é natural.
+\end{itemize}
+
+\begin{exampleblock}{O que isso mostra}
+  Os nutrientes formam dois blocos, animal e vegetal, antecipando dos clusters finais. A redundância forte aparece só nas variáveis que cortamos (energia, água e cinzas).
+\end{exampleblock}
+    
+\end{frame}
+
+
+
+% ================================================================= 3. ESCALA
+\section[Escala]{Como comparar números de tamanhos muito diferentes}
+
+\divisor{Escala}
+
+\begin{frame}{Unidades diferentes}
+
+\begin{exampleblock}{Problema 1}
+    
+    \begin{itemize}
+        \item Gordura vai de 0 a 100\,g
+        \item Sódio vai de 0 a \textbf{22.300\,mg}
+    \end{itemize}
+
+    Na conta da distância, uma diferença de 1.000\,mg de sódio pesaria muito mais que uma diferença de 50\,g de gordura, só porque o número é maior.
+
+\end{exampleblock}
+
+\begin{exampleblock}{Problema 2}
+    
+\textbf{Padronizar} (Z-score) troca cada valor por quantos desvios-padrão ele está acima ou abaixo da média.Assim, todos os nutrientes passam a falar a mesma língua e pesam igual.
+
+\end{exampleblock}
+
+\begin{exampleblock}{Solução: $\log(1+x)$}
+    
+Ele faz o \textbf{dobro valer o mesmo passo} em qualquer nível: ir de 100 para 200\,mg e ir de 1.000 para 2.000\,mg viram distâncias iguais (0,69). O $+1$ garante que o zero continue zero.
+
+\end{exampleblock}
+
+\end{frame}
+
+\begin{frame}{O efeito do logaritmo, nutriente por nutriente}
+\centering\includegraphics[width=\linewidth]{fig_distribuicoes}
+\end{frame}
+
+% ================================================================= 4. HIERÁRQUICO
+\section[Método]{Como juntar os parecidos}
+
+\divisor{Método}
+
+\begin{frame}{O agrupamento hierárquico}
+
+\begin{exampleblock}{De maneira resumida}
+
+ \begin{enumerate}
+     \item 573 alimentos --> 573 cluster, um pra cada.
+     \item Junte os \textbf{dois clusters mais parecidos}.
+     \item Repita até sobrar um cluster só.
+ \end{enumerate}
+
+Ao final teremos o \termo{dendrograma}. E para obter $K$ clusters, basta cortar a árvore na altura certa.
+
+\end{exampleblock}
+
+\begin{exampleblock}{Distância entre grupos}
+  Quando um cluster tem vários alimentos, há várias distâncias possíveis até outro cluster.
+  A \termo{ligação} é a regra que escolhe uma:
+  \begin{itemize}
+    \item \textbf{Simples}: a do par mais próximo
+    \item \textbf{Completa}: a do par mais distante
+    \item \textbf{Média}: a média de todos os pares
+    \item \textbf{Ward}: junta os dois clusters que menos espalham os alimentos em torno da média
+  \end{itemize}
+\end{exampleblock}
+
+ 
+\end{frame}
+
+\begin{frame}{Dendrogramas}
+
+\centering\includegraphics[height=0.9\textheight]{fig_dendrogramas_ligacoes}
+
+\end{frame}
+
+\begin{frame}{A forma de juntar muda completamente o resultado}
+  \centering\tabelah{0.85\linewidth}{0.32\textheight}{sl_ligacoes}\\[0.1em]
+  \fonte{tab\us ligacoes --- árvores cortadas em 5 clusters}
+
+  \vspace{0.4em}
+
+    \begin{exampleblock}{O que isso mostra}\footnotesize
+    \textbf{Simples} e \textbf{Média} jogam 99\% e 90\% dos alimentos num cluster só.
+    \textbf{Completa} põe metade num só.\\
+    \textbf{Ward} tem o maior $R^2$ (0,59) e clusters equilibrados:
+        222, 171, 107, 45 e 28 alimentos.
+    \end{exampleblock}
+\end{frame}
+
+
+\begin{frame}{Por que Ward, se ele tira a pior nota num indicador?}
+  \begin{columns}[c]
+    \begin{column}{0.42\textwidth}
+      \centering
+      \begin{tabular}{lrr}
+        \toprule
+        Ligação & Cofenética & Maior cluster\\
+        \midrule
+        Média    & \textbf{0,82} & 90\% \\
+        Completa & 0,76          & 50\% \\
+        Simples  & 0,66          & 99\% \\
+        Ward     & 0,60          & \textbf{39\%}\\
+        \bottomrule
+      \end{tabular}\\[0.2em]
+    \end{column}
+    \begin{column}{0.54\textwidth}\small
+      A \termo{correlação cofenética} \citep{sokal1962} mede se a árvore preserva as distâncias
+      entre os alimentos. Ward tem a menor.
+
+      \vspace{0.3em}
+      Mas ela responde outra pergunta. A ligação Média tem a maior cofenética (0,82) e, ao ser
+      cortada, põe 90\% dos alimentos num cluster só, o que não serve para nada.
+    \end{column}
+  \end{columns}
+
+  \vspace{0.5em}
+  \begin{block}{O que isso mostra}\small
+    Ward é a ligação que produz os clusters mais equilibrados (o maior tem 39\% dos alimentos).
+    Um indicador alto não garante uma boa divisão.
+  \end{block}
+\end{frame}
+
+% ================================================================= 5. ESCOLHA DE K
+\section[Quantos grupos]{Quantos grupos formar}
+
+\divisor{Quantos grupos}
+
+\begin{frame}{Não há número certo de grupos: decidimos com cinco critérios}
+  \small
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{>{\bfseries}p{0.24\textwidth} p{0.68\textwidth}}
+    \toprule
+    Critério & Pergunta que ele responde \\
+    \midrule
+    Cotovelo do $R^2$ & A partir de quantos clusters criar mais um quase não melhora? \\
+    Saltos da árvore  & Onde a árvore teve que juntar clusters muito diferentes? \\
+    Silhueta          & Cada alimento está mais perto do seu cluster que do vizinho? \\
+    BIC               & Qual número de grupos melhor explica os dados sem complicar demais? \\
+    Estabilidade      & Se refizermos com 80\% dos alimentos, os clusters se repetem? \\
+    \bottomrule
+  \end{tabular}
+
+\end{frame}
+
+\begin{frame}{Encontrando K}
+
+\centering\includegraphics[height=0.9\textheight]{fig_criterios_k}
+
+\end{frame}
+
+\begin{frame}{Mais dois critérios apontam para 5}
+  \begin{columns}[T]
+    \begin{column}{0.49\textwidth}
+      \centering\includegraphics[width=0.85\linewidth]{fig_bic}\\
+      O \termo{BIC} pune modelos que erram e modelos complicados demais.
+        \textbf{Menor é melhor}. Na versão mais flexível, o mínimo fica em $K=5$
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \centering\includegraphics[width=0.85\linewidth]{fig_estabilidade}\\
+      Sorteamos 80\% dos alimentos 200 vezes e refizemos os clusters.
+        Perto de 1 = os clusters se repetem.
+        Até $K=5$ a concordância fica acima de 0,87; depois cai para 0,83 e 0,78.
+    \end{column}
+  \end{columns}
+
+\end{frame}
+
+\begin{frame}{O que cada critério indicou}
+  \small
+  \renewcommand{\arraystretch}{1.3}
+  \centering
+  \begin{tabular}{>{\bfseries}l l}
+    \toprule
+    Critério & Indicação \\
+    \midrule
+    Cotovelo do $R^2$ & entre 4 e 6 clusters \\
+    Saltos da árvore  & 2 e depois \textbf{5} \\
+    Silhueta          & estrutura fraca em todo $K$ (não decide) \\
+    BIC               & \textbf{5} \\
+    Estabilidade      & firme até \textbf{5} \\
+    \bottomrule
+  \end{tabular}\\[0.2em]
+  \fonte{tab\us criterios\us k; tab\us bic; tab\us alturas\us ward}
+
+  \vspace{0.5em}
+  \begin{block}{Decisão}\small
+    $K=5$: é onde três critérios apontam (saltos, BIC e estabilidade) e o cotovelo concorda.
+  \end{block}
+\end{frame}
+
+% ================================================================= 6. K-MÉDIAS E PERFIS
+\section[Os grupos]{Que grupos apareceram}
+
+\divisor{Os grupos}
+
+\begin{frame}{Um ajuste fino: o k-médias}
+
+A árvore de Ward nunca desfaz uma junção. Um alimento juntado cedo no cluster ``errado'' fica lá para sempre.
+
+\vspace{0.3em}
+        
+O \termo{k-médias} corrige isso: cada alimento é levado para o cluster cujo \textbf{centroide} está mais perto; os centroides são recalculados; repete-se até ninguém mudar.
+
+\begin{exampleblock}{Resultado}
+
+O ajuste mudou \textbf{58 alimentos} de cluster, e a fração das diferenças explicada pelos clusters ($R^2$) subiu de 58,6\% para \textbf{61,1\%}.
+
+\vspace{0.3em}
+        
+Recomeçando o k-médias de 100 pontos de partida aleatórios, o melhor resultado é praticamente igual:partir de Ward já leva à melhor solução encontrada.
+\end{exampleblock}
+
+\end{frame}
+
+
+\begin{frame}{A árvore de Ward cortada em 5 clusters}
+
+\centering\includegraphics[width=0.95\linewidth]{fig_dendrograma_ward}\\[0.1em]
+
+\end{frame}
+
+
+\begin{frame}{Quem está no centro de cada cluster e quem está na fronteira}
+  \begin{columns}[c]
+    \begin{column}{0.50\textwidth}
+      \centering\tabelah{\linewidth}{0.60\textheight}{sl_representantes} \end{column}
+    \begin{column}{0.50\textwidth}
+      \centering\includegraphics[height=0.7\textheight]{fig_silhueta}
+
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Um mapa dos 573 alimentos}
+
+\centering\includegraphics[height=0.9\textheight]{fig_acp}
+
+\end{frame}
+
+% ================================================================= 7. VALIDAÇÃO EXTERNA
+\section[Comparação]{Os grupos batem com a Tabela?}
+
+\divisor{Comparação}
+
+\begin{frame}{Como comparar duas classificações}
+
+Pegue \textbf{dois alimentos quaisquer}. Há duas possibilidades em cada classificação: juntos ou separados. As duas classificações \textbf{concordam} sobre o par se ambas os põem juntos, ou se ambas os põem separados.
+
+\vspace{0.3cm}
+
+Com 573 alimentos há \textbf{163.878 pares}. O \termo{ARI} (índice de Rand ajustado) resume essa concordância, descontando o que se acertaria por sorte
+
+\begin{itemize}
+    \item \textbf{1} = classificações idênticas
+    \item \textbf{0} = concordância de puro acaso
+\end{itemize}
+
+\begin{exampleblock}{O teste do sorteio}\small
+        
+Embaralhamos os rótulos da tabela ao acaso \textbf{2.000 vezes} e calculamos o ARI de cada sorteio. O maior valor obtido foi 0,016. O nosso é \textbf{0,39}. Conclusão: a concordância é real, não sorte ($p<0{,}001$).
+\end{exampleblock}
+\end{frame}
+
+\begin{frame}{Comparando cada grupo da tabela contra os clusters}
+
+\centering\includegraphics[height=0.90\textheight]{fig_contingencia}
+
+\end{frame}
+
+\begin{frame}{Onde coincide}
+
+\centering\tabelah{0.80\linewidth}{0.6\textheight}{sl_taco_por_grupo}
+
+\begin{itemize}
+    \item Frutas (97\%), pescados (98\%), carnes (95\%) e gorduras (100\%) caem quase inteiros num único cluster.
+    \item Pela composição, fruta e verdura são o \textbf{mesmo} cluster; carne e peixe também.
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Onde diverge}
+  \centering
+  \scriptsize
+  \renewcommand{\arraystretch}{1.12}
+  \begin{tabular}{l l c c l}
+    \toprule
+    \textbf{Alimento} & \textbf{Grupo TACO} & \textbf{Maioria do grupo} & \textbf{Caiu em} & \textbf{Por quê (por 100\,g)} \\
+    \midrule
+    \multicolumn{5}{l}{\textit{\color{azulescuro}Teor de água: cozinhar dilui, secar concentra}} \\
+    Arroz tipo 2, cozido      & Cereais     & 3 & \textbf{1} & 69\,g de água \\
+    Feijão fradinho, cozido   & Leguminosas & 4 & \textbf{1} & 80\,g de água \\
+    Água de coco              & Bebidas     & 5 & \textbf{1} & 94\,g de água \\
+    Leite desnatado em pó     & Leite       & 3 & \textbf{4} & 3\,g de água \\
+    Queijo parmesão           & Leite       & 3 & \textbf{2} & 36\,g de proteína, 21\,g de água \\
+    \midrule
+    \multicolumn{5}{l}{\textit{\color{azulescuro}Refino: tirar casca e fibra muda o alimento de cluster}} \\
+    Aveia em flocos, crua     & Cereais     & 3 & \textbf{4} & 9,1\,g de fibra \\
+    Amido de milho            & Cereais     & 3 & \textbf{5} & 0,7\,g de fibra, 87\,g de carboidrato \\
+    \midrule
+    \multicolumn{5}{l}{\textit{\color{azulescuro}Mistura: a receita herda o ingrediente principal}} \\
+    Coxinha de frango, frita  & Carnes      & 2 & \textbf{3} & massa + sal (532\,mg de sódio) \\
+    Pão de queijo, cru        & Verduras    & 1 & \textbf{3} & massa + sal (405\,mg de sódio) \\
+    Salada de legumes, vapor  & Preparados  & 3 & \textbf{1} & é quase só legume (90\,g de água) \\
+    \bottomrule
+  \end{tabular}\\[0.3em]
+  {\scriptsize Clusters: \textbf{1} Vegetais e amiláceos \quad \textbf{2} Proteína animal \quad
+   \textbf{3} Preparações e panificados \quad \textbf{4} Grãos secos e sementes \quad
+   \textbf{5} Gorduras, açúcares e bebidas}\\[0.1em]
+\end{frame}
+
+% ================================================================= 8. CONCLUSÕES
+\section[Conclusões]{O que aprendemos}
+
+\divisor{Conclusões}
+
+\begin{frame}{Conclusões em cinco frases}
+  \begin{enumerate}
+    \item \textbf{Variáveis}: energia, água e cinzas repetem informação de outras colunas.
+    \item \textbf{Escala}: sem logaritmo, 1\% dos alimentos (os mais extremos) responderia por quase um quarto da dispersão e dominaria a análise.
+    \item \textbf{Método}: Ward, ajustado pelo k-médias, foi o único que gerou clusters de tamanhos razoáveis.
+    \item \textbf{Quantos}: os critérios concordam em \textbf{5 clusters}, que são fatias de um contínuo, não caixas fechadas.
+    \item \textbf{TACO}: a concordância é \textbf{real mas parcial} (ARI 0,39). Coincide nas grandes famílias de origem
+      e diverge onde há refino, cozimento ou mistura.
+  \end{enumerate}
+  \vspace{0.5em}
+  \begin{exampleblock}{Em uma linha}
+    A TACO diz \textbf{o que o alimento é}; a composição diz \textbf{do que ele é feito}. As duas só concordam para alimentos in natura.
+  \end{exampleblock}
+\end{frame}
+
+\begin{frame}{Lições para qualquer análise de agrupamento}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Antes de agrupar}\small
+        \begin{itemize}
+          \item Procure colunas que são \textbf{calculadas} a partir de outras (somas, fórmulas)
+          \item Pergunte se um zero é falta de dado ou \textbf{informação}
+          \item Veja se poucos pontos extremos dominam a análise
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Ao escolher e validar}\small
+        \begin{itemize}
+          \item Nenhuma nota isolada decide: a melhor cofenética e a melhor silhueta apontaram para resultados ruins
+          \item Escolha o número de grupos onde \textbf{vários critérios concordam} e os grupos fazem sentido
+          \item Ao comparar com uma classificação externa, teste contra o acaso e \textbf{explique} as divergências
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{0.4em}
+  \begin{exampleblock}{Próximo passo}\small
+    Refazer a análise em \textbf{matéria seca} (nutrientes por 100\,g sem a água), para separar o efeito do cozimento.
+    Testar k-medoides com distância de Manhattan \capref{\S9.9.2}.
+  \end{exampleblock}
+\end{frame}
+
+% ================================================================= APÊNDICE: A MATEMÁTICA
+\appendix
+
+\begin{frame}[allowframebreaks]{Referências}
+  \small
+  \nocite{coscrato2026,taco2011,sokal1962,kaufman1990,hubert1985}
+  \bibliographystyle{natbib}
+  \bibliography{referencias}
+\end{frame}
+
+\end{document}

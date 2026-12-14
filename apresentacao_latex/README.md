@@ -20,15 +20,12 @@ Pacotes usados (todos do TeX Live padrão): `beamer`, `lmodern`, `babel` (brazil
 - `tabelas/*.tex` e `figuras/*.pdf` são **gerados** por `src/s08_exporta.py`. Não edite à mão: rode `python src/run_all.py`.
 - `natbib.bst` foi copiado do template `TGB_Monografia_BeatrizVicentini.zip`, com o mesmo estilo de referências da monografia.
 
-## Relação com o template
+## Layout
 
-O template original é uma **monografia** de TCC da Estatística/UFSCar (classe `book`), não um tema Beamer. A apresentação reproduz a identidade dele:
+O visual segue o deck de referência `_Slides__Mineração_de_Dados.zip`: tema **Madrid** com o estilo `QUT.sty`
+(cabeçalho com as seções e bolinhas de navegação, barra de título azul, rodapé em duas linhas, capa com o logo
+da UFSCar, slide de Sumário, índice e slide divisor no início de cada seção).
 
-- fonte Computer Modern;
-- capa com o cabeçalho institucional em versalete;
-- os mesmos pacotes;
-- os mesmos ambientes (`defn`, `teo`, `explo`, `obs`, `propdd`);
-- a mesma configuração de links azuis do `hyperref`;
-- o mesmo `natbib.bst`.
-
-O azul de destaque é o mesmo das figuras.
+- `QUT.sty` é a cópia da referência com uma correção: faltava a chave `}` que fecha o `\AtBeginSection`.
+- `figuras/logoUFSCar.png` veio do mesmo zip.
+- O `natbib.bst` continua sendo o do template de TCC da UFSCar.
